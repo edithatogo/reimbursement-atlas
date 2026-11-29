@@ -312,8 +312,8 @@
       "jsonl_path": "local_quality_gates/local_quality_gates.jsonl",
       "name": "local_quality_gates",
       "parquet_path": "local_quality_gates/local_quality_gates.parquet",
-      "rows": 17,
-      "sha256": "211899ede8dc854280910434477475375e1d63427ad3946939c35e9ae3d58b1c"
+      "rows": 27,
+      "sha256": "bb37965a4bbc7903268ecb00a0b83e3546aba43ed668795f7ce49bb074a0eb3f"
     },
     {
       "csv_path": "local_quality_gate_specs/local_quality_gate_specs.csv",
@@ -353,7 +353,7 @@
       "name": "release_readiness_gates",
       "parquet_path": "release_readiness_gates/release_readiness_gates.parquet",
       "rows": 45,
-      "sha256": "003b73d75063c34158809c6d8d4723f6c7ebf2fcf4c04aaca953dfd89d8c42ab"
+      "sha256": "9427e73a467cda872f7bbf57faec68ea9ea446a336466e7cef14f998c52877a1"
     },
     {
       "csv_path": "source_download_plans/source_download_plans.csv",
@@ -417,7 +417,7 @@
       "name": "medallion_artifacts",
       "parquet_path": "medallion_artifacts/medallion_artifacts.parquet",
       "rows": 22,
-      "sha256": "04ea2d168ea2fc05cfdff3c6c6d210913df3d564aff79880f50ac0e0808f736c"
+      "sha256": "efd02684147ea226c9dab9e7bed4f4c0d1acadcbeeb6a33a61b36d6fb592863a"
     },
     {
       "csv_path": "medallion_promotion_decisions/medallion_promotion_decisions.csv",
@@ -425,7 +425,7 @@
       "name": "medallion_promotion_decisions",
       "parquet_path": "medallion_promotion_decisions/medallion_promotion_decisions.parquet",
       "rows": 2146,
-      "sha256": "1e63b10fe151acfc8ea60df787c5628327092695a5e7e14a95b1841c323f6c48"
+      "sha256": "ba97828d298aa068239573f14d8fe9972fba627f0a8af19404629619f712f33f"
     },
     {
       "csv_path": "github_project_items/github_project_items.csv",
@@ -441,7 +441,7 @@
       "name": "final_handoff_tasks",
       "parquet_path": "final_handoff_tasks/final_handoff_tasks.parquet",
       "rows": 11,
-      "sha256": "189782d86ff30240446176da1cbd1b9dc6438bdbd276330f36c36653d80370d1"
+      "sha256": "b251cc3b334b3a4a8f852f9b2957aedf14d49ef7bac952d8fe040e358d7d3275"
     },
     {
       "csv_path": "protocol_status/protocol_status.csv",
@@ -481,7 +481,7 @@
       "name": "source_drift_report",
       "parquet_path": "source_drift_report/source_drift_report.parquet",
       "rows": 9,
-      "sha256": "71114bd6636467c3ccbe2bb505db9d97bfdb4ca7e9bd381826f0f5faa6eacb5f"
+      "sha256": "7b0059e3065cbe9fe3c97a82033bb3cfbe4054de8cdeccc305b5a87b84bce5fb"
     },
     {
       "csv_path": "data_dictionary/data_dictionary.csv",
@@ -489,7 +489,7 @@
       "name": "data_dictionary",
       "parquet_path": "data_dictionary/data_dictionary.parquet",
       "rows": 276,
-      "sha256": "e94376198955bd86ed78db0faff83f1e08a8fdccbaa10186538cd21854ac3e53"
+      "sha256": "0a867c640f8ffe1f7aba8684317ad5bb860b3c7118a2b81be67b586dac2393af"
     }
   ]
 }
