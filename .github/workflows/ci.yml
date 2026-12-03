@@ -96,7 +96,7 @@ jobs:
       - name: Show runtime target
         run: python --version
       - name: Sync dependencies
-        run: uv sync --locked --all-extras --prerelease=allow
+        run: uv sync --locked --all-extras
       - name: Validate seed data
         run: uv run --locked --all-extras python scripts/validate_seed_data.py
       - name: Validate seed CSV mirrors
