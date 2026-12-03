@@ -2079,7 +2079,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "release_gates",
-      "sha256": "0c8e761f7838b4c9f0b54b7710e74c13ac29275079b7b1250c26ffadf2f9b881"
+      "sha256": "56e189565702b5f3d4f1fdd2b1641a37a8dc2eaaae3856b60aa310c3ba742b8a"
     },
     {
       "@id": "data/derived/release_readiness/release_gates.csv",
@@ -2088,7 +2088,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "release_gates",
-      "sha256": "c54bc5ab532578cf55b5f826e2a2760b8b6bafbd4ad2e0a36c7e4b4943f4927c"
+      "sha256": "2bf67afff9dabfcd5cb5f5f9168b365f7b259672d853b48cf6e014feb0a1538c"
     },
     {
       "@id": "data/derived/v13_validation_run.json",

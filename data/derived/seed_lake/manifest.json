@@ -353,7 +353,7 @@
       "name": "release_readiness_gates",
       "parquet_path": "release_readiness_gates/release_readiness_gates.parquet",
       "rows": 45,
-      "sha256": "0c8e761f7838b4c9f0b54b7710e74c13ac29275079b7b1250c26ffadf2f9b881"
+      "sha256": "56e189565702b5f3d4f1fdd2b1641a37a8dc2eaaae3856b60aa310c3ba742b8a"
     },
     {
       "csv_path": "source_download_plans/source_download_plans.csv",
