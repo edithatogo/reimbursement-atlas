@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 from reimburse_atlas.local_quality import (
@@ -29,7 +30,7 @@ def test_quality_gate_dry_run_is_skipped(tmp_path: Path) -> None:
     spec = QualityGateSpec(
         id="dry_run_gate",
         category="test",
-        command=("python", "-c", "raise SystemExit(1)"),
+        command=(sys.executable, "-c", "raise SystemExit(1)"),
         cwd=".",
         profiles=("quick",),
     )
@@ -43,7 +44,7 @@ def test_quality_gate_classifies_success_and_failure(tmp_path: Path) -> None:
     success = QualityGateSpec(
         id="success",
         category="test",
-        command=("python", "-c", "print('ok')"),
+        command=(sys.executable, "-c", "print('ok')"),
         cwd=".",
         profiles=("quick",),
     )
@@ -51,7 +52,7 @@ def test_quality_gate_classifies_success_and_failure(tmp_path: Path) -> None:
         id="failure",
         category="test",
         command=(
-            "python",
+            sys.executable,
             "-c",
             "import sys; print('diagnostic', file=sys.stderr); raise SystemExit(3)",
         ),
@@ -81,7 +82,7 @@ def test_quality_gate_as_rows_and_write(tmp_path: Path) -> None:
     spec = QualityGateSpec(
         id="row_gate",
         category="test",
-        command=("python", "-c", "print('ok')"),
+        command=(sys.executable, "-c", "print('ok')"),
         profiles=("quick",),
     )
     record = run_quality_gate(spec, root=tmp_path)
@@ -105,11 +106,27 @@ def test_quality_gate_classifies_missing_tool_and_timeout(tmp_path: Path) -> Non
     timeout = QualityGateSpec(
         id="timeout",
         category="test",
-        command=("python", "-c", "import time; time.sleep(1)"),
+        command=(sys.executable, "-c", "import time; time.sleep(1)"),
         timeout_seconds=0,
         profiles=("quick",),
     )
     assert run_quality_gate(timeout, root=tmp_path).status == "timed_out"
+
+
+def test_failed_gate_excerpt_keeps_failure_summary_and_redacts_paths(tmp_path: Path) -> None:
+    output = "test progress " + "." * 1400 + f" FAILED diagnostic at {tmp_path}/input"
+    spec = QualityGateSpec(
+        id="long_failure",
+        category="test",
+        command=(sys.executable, "-c", f"print({output!r}); raise SystemExit(1)"),
+        profiles=("quick",),
+    )
+    record = run_quality_gate(spec, root=tmp_path)
+    assert record.status == "failed"
+    assert record.stdout_excerpt.startswith("test progress")
+    assert "FAILED diagnostic at <repo>/input" in record.stdout_excerpt
+    assert str(tmp_path) not in record.stdout_excerpt
+    assert len(record.stdout_excerpt) <= 1000
 
 
 def test_quality_gate_profile_executes_custom_dry_run() -> None:
