@@ -24,39 +24,39 @@ jobs:
           persist-credentials: false
       - uses: prefix-dev/setup-pixi@f00437f565399d418b0acc85936d12c1fb668347 # v0.10.1
       - name: Validate seed data
-        run: pixi run seed-validate
+        run: pixi run --locked seed-validate
       - name: Validate seed CSV mirrors
-        run: pixi run seed-sync-check
+        run: pixi run --locked seed-sync-check
       - name: Lint
-        run: pixi run lint
+        run: pixi run --locked lint
       - name: Format check
-        run: pixi run format-check
+        run: pixi run --locked format-check
       - name: Type check
-        run: pixi run typecheck
+        run: pixi run --locked typecheck
       - name: Public data policy
-        run: pixi run public-data-policy
+        run: pixi run --locked public-data-policy
       - name: Citation metadata
-        run: pixi run citation-validate
+        run: pixi run --locked citation-validate
       - name: Public documentation claims
-        run: pixi run public-docs
+        run: pixi run --locked public-docs
       - name: Documentation freshness report
-        run: pixi run docs-freshness
+        run: pixi run --locked docs-freshness
       - name: Policy demonstrator fixtures
-        run: pixi run policy-demonstrators
+        run: pixi run --locked policy-demonstrators
       - name: Mapping calibration contract
-        run: pixi run mapping-calibration
+        run: pixi run --locked mapping-calibration
       - name: Repository automation matrix
-        run: pixi run repo-automation
+        run: pixi run --locked repo-automation
       - name: Generate SBOMs
-        run: pixi run sbom
+        run: pixi run --locked sbom
       - name: Architecture report
-        run: pixi run architecture-report
+        run: pixi run --locked architecture-report
       - name: Release readiness matrix
-        run: pixi run release-readiness || true
+        run: pixi run --locked release-readiness || true
       - name: Tests with coverage
-        run: pixi run coverage
+        run: pixi run --locked coverage
       - name: External quality-gate classification
-        run: pixi run external-quality-gates
+        run: pixi run --locked external-quality-gates
 
   dashboard:
     runs-on: ubuntu-latest
@@ -79,12 +79,12 @@ jobs:
         working-directory: apps/dashboard
         run: npm audit --omit=dev --audit-level=moderate
 
-  python314-runtime:
+  python315-runtime:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.14"]
+        python-version: ["3.15.1"]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -96,18 +96,18 @@ jobs:
       - name: Show runtime target
         run: python --version
       - name: Sync dependencies
-        run: uv sync --all-extras --prerelease=allow
+        run: uv sync --locked --all-extras --prerelease=allow
       - name: Validate seed data
-        run: uv run --all-extras python scripts/validate_seed_data.py
+        run: uv run --locked --all-extras python scripts/validate_seed_data.py
       - name: Validate seed CSV mirrors
-        run: uv run --all-extras python scripts/validate_seed_sync.py
+        run: uv run --locked --all-extras python scripts/validate_seed_sync.py
       - name: Validate public data policy
-        run: uv run --all-extras python scripts/check_public_data_policy.py
+        run: uv run --locked --all-extras python scripts/check_public_data_policy.py
       - name: Validate CLI
-        run: uv run --all-extras python -m reimburse_atlas.cli validate
+        run: uv run --locked --all-extras python -m reimburse_atlas.cli validate
       - name: Mojo smoke
-        run: uv run --all-extras bash scripts/run_mojo_smoke.sh
+        run: uv run --locked --all-extras bash scripts/run_mojo_smoke.sh
       - name: Mojo/Python parity report
-        run: uv run --all-extras python scripts/make_mojo_parity_report.py
+        run: uv run --locked --all-extras python scripts/make_mojo_parity_report.py
       - name: Fuzzy prefilter benchmark
-        run: uv run --all-extras python scripts/make_fuzzy_prefilter_benchmark.py
+        run: uv run --locked --all-extras python scripts/make_fuzzy_prefilter_benchmark.py

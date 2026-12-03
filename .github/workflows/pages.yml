@@ -33,9 +33,9 @@ jobs:
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Regenerate public status
         run: |
-          uv sync --all-extras
-          uv run --all-extras python scripts/make_public_status_manifest.py
-          uv run --all-extras python scripts/check_public_data_policy.py
+          uv sync --locked --all-extras
+          uv run --locked --all-extras python scripts/make_public_status_manifest.py
+          uv run --locked --all-extras python scripts/check_public_data_policy.py
       - name: Build dashboard
         working-directory: apps/dashboard
         run: |
@@ -43,9 +43,9 @@ jobs:
           npm run build
           npx playwright install --with-deps chromium firefox webkit
       - name: Validate dashboard public quality
-        run: uv run --all-extras python scripts/check_dashboard_quality.py
+        run: uv run --locked --all-extras python scripts/check_dashboard_quality.py
       - name: Validate dashboard routes
-        run: uv run --all-extras python scripts/check_dashboard_routes.py
+        run: uv run --locked --all-extras python scripts/check_dashboard_routes.py
       - name: Browser smoke gate
         working-directory: apps/dashboard
         # The required dashboard-browser workflow runs the complete four-project
@@ -67,7 +67,7 @@ jobs:
           PUBLIC_DEPLOY_TARGET: github-pages
         run: npm run build
       - name: Validate GitHub Pages asset prefixes
-        run: uv run --all-extras python scripts/check_dashboard_pages_assets.py
+        run: uv run --locked --all-extras python scripts/check_dashboard_pages_assets.py
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: apps/dashboard/dist
@@ -96,6 +96,6 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:
-          python-version: "3.14"
+          python-version: "3.15.1"
       - name: Verify deployed dashboard
         run: python scripts/check_live_pages.py

@@ -19,8 +19,7 @@
 
 ## CI matrix
 
-- Python 3.14 primary runtime target in CI.
-- Python 3.13 remains a local sandbox fallback only when 3.14 cannot be installed.
+- Python 3.15.1 is the runtime target in CI and repo-local development environments.
 - Linux primary.
 - macOS optional for Mojo/Pixi if GitHub Actions minutes permit.
 - Dashboard Node build.

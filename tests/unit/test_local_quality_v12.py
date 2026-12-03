@@ -20,6 +20,9 @@ def test_default_quality_gate_profiles_include_core_checks() -> None:
     ci_ids = {spec.id for spec in specs_for_profile("ci", root=Path.cwd())}
     assert "pip_audit_strict" not in ci_ids
     assert "dashboard_build" in ci_ids
+    for spec in specs:
+        if spec.command[:2] == ("uv", "run"):
+            assert "--locked" in spec.command
 
 
 def test_quality_gate_dry_run_is_skipped(tmp_path: Path) -> None:

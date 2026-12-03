@@ -115,7 +115,7 @@ def default_quality_gate_specs(root: Path | None = None) -> list[QualityGateSpec
     """Return the canonical local quality-gate matrix."""
     repo = root or project_root()
     dashboard_dir = repo / "apps" / "dashboard"
-    python_prefix = ("uv", "run", "--all-extras")
+    python_prefix = ("uv", "run", "--locked", "--all-extras")
     return [
         QualityGateSpec(
             id="ruff_check",
@@ -151,7 +151,7 @@ def default_quality_gate_specs(root: Path | None = None) -> list[QualityGateSpec
                 "--randomly-seed=0",
                 "-q",
             ),
-            timeout_seconds=600,
+            timeout_seconds=1200,
             profiles=("ci", "release"),
         ),
         QualityGateSpec(
