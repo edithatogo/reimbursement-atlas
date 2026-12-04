@@ -417,7 +417,7 @@
       "name": "medallion_artifacts",
       "parquet_path": "medallion_artifacts/medallion_artifacts.parquet",
       "rows": 22,
-      "sha256": "dc07c4bd06a9560685062f7f68da4ec3e344cbedad317e927c4bc65ea577164f"
+      "sha256": "185a20c6336484c9024e339fb4687ee4f5bcf322055f3bbf057dbcb9960a7797"
     },
     {
       "csv_path": "medallion_promotion_decisions/medallion_promotion_decisions.csv",
