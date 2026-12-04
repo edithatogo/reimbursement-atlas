@@ -145,7 +145,7 @@
       "name": "runtime_targets",
       "parquet_path": "runtime_targets/runtime_targets.parquet",
       "rows": 6,
-      "sha256": "8fe3fd5ac3ba4621469c3e7db7200a11ab56f22c9f93ce239bf3db171ea65a94"
+      "sha256": "1087ac7847ef069a0ac93065ded089028b149e25a4aa0bed95f31d148e904c08"
     },
     {
       "csv_path": "vertical_schedule_items/vertical_schedule_items.csv",
@@ -265,7 +265,7 @@
       "name": "repo_workflow_uses",
       "parquet_path": "repo_workflow_uses/repo_workflow_uses.parquet",
       "rows": 119,
-      "sha256": "13e3a1f3bc2fabbc750e4ff198d90438d32136c6c3e3422c73340bf544f79968"
+      "sha256": "2630f05a3f7bc2b5d09be3b0d02c4d25129d20eb68bc7b2d2589e8f2a20d20cb"
     },
     {
       "csv_path": "repo_workflow_policy/repo_workflow_policy.csv",
@@ -305,7 +305,7 @@
       "name": "sbom_summary",
       "parquet_path": "sbom_summary/sbom_summary.parquet",
       "rows": 2,
-      "sha256": "ac9efef593eb40ab1620e13c6f3f0380fff89e3b2674e1eef0cd854f64a00eb1"
+      "sha256": "2ca5da4635c022c4f766d17dd72678fa014afecb9495bea07b95658f8405fa74"
     },
     {
       "csv_path": "local_quality_gates/local_quality_gates.csv",
@@ -313,7 +313,7 @@
       "name": "local_quality_gates",
       "parquet_path": "local_quality_gates/local_quality_gates.parquet",
       "rows": 27,
-      "sha256": "5bcb9354aa4dd757e4c336f9139c67483dd9c47096efb1fdafc26781403e3186"
+      "sha256": "88f0ee79909f13cc067bb9a715e955cd5efd2d114c72496526ffc458cf976e41"
     },
     {
       "csv_path": "local_quality_gate_specs/local_quality_gate_specs.csv",
@@ -321,7 +321,7 @@
       "name": "local_quality_gate_specs",
       "parquet_path": "local_quality_gate_specs/local_quality_gate_specs.parquet",
       "rows": 30,
-      "sha256": "bfe9c60441a0087cac23517b91b48ba8b72fde7f153ceaa37107bc66ac932bba"
+      "sha256": "69ddbb10f0e4b9ed91dab75511c52d9302c84bc03f0adea85df12f6639f31949"
     },
     {
       "csv_path": "architecture_import_edges/architecture_import_edges.csv",
@@ -353,7 +353,7 @@
       "name": "release_readiness_gates",
       "parquet_path": "release_readiness_gates/release_readiness_gates.parquet",
       "rows": 45,
-      "sha256": "003b73d75063c34158809c6d8d4723f6c7ebf2fcf4c04aaca953dfd89d8c42ab"
+      "sha256": "56e189565702b5f3d4f1fdd2b1641a37a8dc2eaaae3856b60aa310c3ba742b8a"
     },
     {
       "csv_path": "source_download_plans/source_download_plans.csv",
@@ -417,7 +417,7 @@
       "name": "medallion_artifacts",
       "parquet_path": "medallion_artifacts/medallion_artifacts.parquet",
       "rows": 22,
-      "sha256": "04ea2d168ea2fc05cfdff3c6c6d210913df3d564aff79880f50ac0e0808f736c"
+      "sha256": "dc07c4bd06a9560685062f7f68da4ec3e344cbedad317e927c4bc65ea577164f"
     },
     {
       "csv_path": "medallion_promotion_decisions/medallion_promotion_decisions.csv",

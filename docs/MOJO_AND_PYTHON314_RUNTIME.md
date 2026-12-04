@@ -1,13 +1,13 @@
-# Mojo-first runtime and Python 3.14 posture
+# Mojo-first runtime and Python 3.15.1 posture
 
 The project uses a stable-core/frontier-edge design.
 
 - **Mojo** is the performance-kernel layer for fixed-width tokenisation, fuzzy prefiltering, vector pre-processing and future high-throughput graph construction.
-- **Python 3.14** is the active orchestration/runtime branch for CLI, API, MCP, data contracts and packaging. The current environment validates Python 3.14.6 through official Pixi and Python 3.14.5 through uv.
-- **Python 3.13** remains a compatibility fallback only for environments that cannot install or run Python 3.14.
-- GitHub Actions and the current local Pixi environment exercise the Python 3.14 runtime path directly.
+- **Python 3.15.1** is the active orchestration/runtime target for CLI, API, MCP, data contracts and packaging.
+- Use an explicitly selected repo-local Python 3.15.1 environment and the current locked dependencies.
+- GitHub Actions is configured for Python 3.15.1; exact-head hosted and full local qualification remain separate checks.
 
-The repo records this explicitly in `data/seed/runtime_targets.*`. Release CI should run Python 3.14 and should not treat the sandbox fallback as a public-release target.
+The repo records this in `data/seed/runtime_targets.*`. Earlier Python 3.14 receipts and this document's historical filename are retained for traceability.
 
 The first executable kernel is `mojo/fixed_width_tokenizer.mojo`. It uses
 byte-range slices for fixed-width source records and asserts parity with the
