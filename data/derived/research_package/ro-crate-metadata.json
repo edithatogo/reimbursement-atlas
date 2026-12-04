@@ -986,11 +986,11 @@
     {
       "@id": "data/seed/graph_nodes.csv",
       "@type": "File",
-      "contentSize": 44350,
+      "contentSize": 44479,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "graph_nodes",
-      "sha256": "d91506fda350867b1a452e3d416c9685ac5b84356d579ce8a3d0bf72f2ab0951"
+      "sha256": "a6ecfc1cfd314dc1579208c1f9f9b292b4edfcb9dbd8b938ab0d39d00fe029c8"
     },
     {
       "@id": "data/seed/graph_edges.csv",
@@ -1004,20 +1004,20 @@
     {
       "@id": "data/seed/conductor_tracks.jsonl",
       "@type": "File",
-      "contentSize": 23706,
+      "contentSize": 24272,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "conductor_tracks",
-      "sha256": "8a12c0055b00dae57cbd83982d80e94441dc5e45cf2c02ea5d3abef3ab5461f4"
+      "sha256": "341cb544efe08e3f6474738234726b3145389214abba86f07c78d64b5333c574"
     },
     {
       "@id": "data/seed/conductor_tracks.csv",
       "@type": "File",
-      "contentSize": 19693,
+      "contentSize": 20144,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "conductor_tracks",
-      "sha256": "bc940250af6daff84a8b629eb56e99a4762ccb660a828c890cd00b87b3d6e08e"
+      "sha256": "c123ebe6bcb20cffb98329d3053680cf6f72b55e3041b91a4afde91b70fc5c96"
     },
     {
       "@id": "data/seed/roadmap_functions.jsonl",
@@ -1886,20 +1886,20 @@
     {
       "@id": "data/derived/architecture/import_edges.jsonl",
       "@type": "File",
-      "contentSize": 69133,
+      "contentSize": 69690,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "import_edges",
-      "sha256": "ef01001a2a24c38b79578eab166c9eed42b83ea63ccc9d490e4f914d10314d75"
+      "sha256": "07e6e59b656d7c50f37d43c6e44ab8f7117b20a5dc4ac6caf2ac88cd85c27085"
     },
     {
       "@id": "data/derived/architecture/import_edges.csv",
       "@type": "File",
-      "contentSize": 36600,
+      "contentSize": 36895,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "import_edges",
-      "sha256": "22c01e713fd84b9ae0ead2176b75a9aaef0676f0d53cc9915ca54cb223847d9a"
+      "sha256": "4a0f1bfa26b925e939f389a58262da87bd629866d527792c663b1667f7e78357"
     },
     {
       "@id": "data/derived/architecture/layer_policy.jsonl",
@@ -1908,7 +1908,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "layer_policy",
-      "sha256": "dc48708958bfca41b3921829191c429848c118685df678ed3cb2a2e9b60745ee"
+      "sha256": "6455e7ae72273cf58175f8399df6ff36679d05310c92d0cbd38276f82b930bdd"
     },
     {
       "@id": "data/derived/architecture/layer_policy.csv",
@@ -1917,7 +1917,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "layer_policy",
-      "sha256": "5ceaac4e6a5197dd504d39dc88f4db0014884c5226515dc6a01369d7d33230b4"
+      "sha256": "406da9dc82b0cd3ad4b6dea9c4bdbd2c3221837ab587ba3a840adbdc0266d1c6"
     },
     {
       "@id": "data/derived/architecture/import_cycles.jsonl",
@@ -2079,7 +2079,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "release_gates",
-      "sha256": "dc19e882d84ec5ae1d63a0f4bcea9234231aa6ced1fcd6cc0c9a148d388c9921"
+      "sha256": "ea2254e3c02bc4bc4d0ff0960e9179e7a6d73417bb93555e730cafe6fc9cd399"
     },
     {
       "@id": "data/derived/release_readiness/release_gates.csv",
@@ -2088,7 +2088,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "release_gates",
-      "sha256": "73e6410bb5b68601793a59496306cb70c5e1081b1f28b8623ec76cc75d45d4a2"
+      "sha256": "576b7adc86f87a71063dbd54d0df88fe85b29064bbcb595a3dbe248e090ed101"
     },
     {
       "@id": "data/derived/v13_validation_run.json",
@@ -2201,20 +2201,20 @@
     {
       "@id": "data/derived/github_project/github_project_items.jsonl",
       "@type": "File",
-      "contentSize": 204624,
+      "contentSize": 205173,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "github_project_items",
-      "sha256": "6c9cffb1fa2d0f0f999fe9ba918e6ef11b83df9f0edf1b66110cdb06c95d07bf"
+      "sha256": "11c1a61b18198b03ca564eef6f6bbf02b6be2ddd242992bd90bfc646d241d1cf"
     },
     {
       "@id": "data/derived/github_project/github_project_items.csv",
       "@type": "File",
-      "contentSize": 153847,
+      "contentSize": 154205,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "github_project_items",
-      "sha256": "2187735862a5f1013ea83d90dc3b10da39248394341440a76c0fc4cec00e6ec7"
+      "sha256": "ff8d85ad12c117e0fc120b3fc98509b97bc6085824fb85d94fbf2ad44161cdc9"
     },
     {
       "@id": "data/derived/final_handoff/final_handoff_tasks.jsonl",
@@ -2286,7 +2286,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "data_quality_checks",
-      "sha256": "9f6e446c90e16dc6c24e4e88e75979bda60e003768538f113348a10c95ff092c"
+      "sha256": "696880e10c7151ecf062584ff3728dc7014241069a1b802638a35470bca31b2d"
     },
     {
       "@id": "data/derived/data_quality/data_quality_checks.csv",
@@ -2295,7 +2295,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "data_quality_checks",
-      "sha256": "eb5bc9907fde50b7fb5d42c727265e8903d4bdc1c52fcb310d8795d6dbca6ad9"
+      "sha256": "6100f6b4bbde7b07b7bbf14ac009f289d0335366742437065947bf7792eb1009"
     },
     {
       "@id": "data/derived/data_quality/summary.json",
@@ -2340,7 +2340,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "source_drift_report",
-      "sha256": "14a6b74d9c09ff13ed90a86ca8d97133603bc70454f7d7b81c10da880434306d"
+      "sha256": "71114bd6636467c3ccbe2bb505db9d97bfdb4ca7e9bd381826f0f5faa6eacb5f"
     },
     {
       "@id": "data/derived/source_drift/source_drift_report.csv",
@@ -2349,7 +2349,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "source_drift_report",
-      "sha256": "eae29c5c07533eb7d5164324f5531fd291e03cdee7a8c382e9627bc12ca4f6b0"
+      "sha256": "c52632479813de5d567e890e3ad66aa174cc8e47d76a2ffbf21ccbf2711a612b"
     },
     {
       "@id": "data/derived/source_drift/summary.json",
@@ -2367,7 +2367,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "data_dictionary",
-      "sha256": "35d4e3865956cd18e7c94b712cb63c1508a4fde760926b040bb281304bac350a"
+      "sha256": "c3e0835f6e8ecf6fe0e39554c01000a8a7e6f555396f95c6b85f0a740819d832"
     },
     {
       "@id": "data/derived/data_dictionary/data_dictionary.csv",
@@ -2376,7 +2376,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "data_dictionary",
-      "sha256": "c11b734d80d53636b38d20cfe53153c499d87a1949c8aa39f76315af083fff33"
+      "sha256": "85ce9fce63ec01917724dd0019b3e26c8fd87f0b7aa0054756c110fb33b450bd"
     },
     {
       "@id": "data/derived/data_dictionary/summary.json",
@@ -2385,7 +2385,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "json",
       "name": "summary",
-      "sha256": "9e7c565c57523bd2bb9e382dd7164698d049406819dc32acbafd3008ca57662e"
+      "sha256": "4703df686d12a615519269c80e9afa84e443537eebc8608f90fa2b8fe36deb3b"
     },
     {
       "@id": "infra/huggingface/DATASET_CARD.md",

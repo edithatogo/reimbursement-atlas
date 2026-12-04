@@ -96,8 +96,8 @@
       "jsonl_path": "conductor_tracks/conductor_tracks.jsonl",
       "name": "conductor_tracks",
       "parquet_path": "conductor_tracks/conductor_tracks.parquet",
-      "rows": 32,
-      "sha256": "d84eb15b15713b69229acbbcfb0c00f5da732498fab85e2c13d57007c34b5c38"
+      "rows": 33,
+      "sha256": "473a0acec38a23b9d759e9314f9675e4535a59c4e9915e5953e1babd18024422"
     },
     {
       "csv_path": "roadmap_functions/roadmap_functions.csv",
@@ -328,8 +328,8 @@
       "jsonl_path": "architecture_import_edges/architecture_import_edges.jsonl",
       "name": "architecture_import_edges",
       "parquet_path": "architecture_import_edges/architecture_import_edges.parquet",
-      "rows": 249,
-      "sha256": "ef01001a2a24c38b79578eab166c9eed42b83ea63ccc9d490e4f914d10314d75"
+      "rows": 251,
+      "sha256": "07e6e59b656d7c50f37d43c6e44ab8f7117b20a5dc4ac6caf2ac88cd85c27085"
     },
     {
       "csv_path": "architecture_layer_policy/architecture_layer_policy.csv",
@@ -337,7 +337,7 @@
       "name": "architecture_layer_policy",
       "parquet_path": "architecture_layer_policy/architecture_layer_policy.parquet",
       "rows": 22,
-      "sha256": "dc48708958bfca41b3921829191c429848c118685df678ed3cb2a2e9b60745ee"
+      "sha256": "6455e7ae72273cf58175f8399df6ff36679d05310c92d0cbd38276f82b930bdd"
     },
     {
       "csv_path": "architecture_import_cycles/architecture_import_cycles.csv",
@@ -353,7 +353,7 @@
       "name": "release_readiness_gates",
       "parquet_path": "release_readiness_gates/release_readiness_gates.parquet",
       "rows": 45,
-      "sha256": "dc19e882d84ec5ae1d63a0f4bcea9234231aa6ced1fcd6cc0c9a148d388c9921"
+      "sha256": "ea2254e3c02bc4bc4d0ff0960e9179e7a6d73417bb93555e730cafe6fc9cd399"
     },
     {
       "csv_path": "source_download_plans/source_download_plans.csv",
@@ -432,8 +432,8 @@
       "jsonl_path": "github_project_items/github_project_items.jsonl",
       "name": "github_project_items",
       "parquet_path": "github_project_items/github_project_items.parquet",
-      "rows": 269,
-      "sha256": "6c9cffb1fa2d0f0f999fe9ba918e6ef11b83df9f0edf1b66110cdb06c95d07bf"
+      "rows": 270,
+      "sha256": "11c1a61b18198b03ca564eef6f6bbf02b6be2ddd242992bd90bfc646d241d1cf"
     },
     {
       "csv_path": "final_handoff_tasks/final_handoff_tasks.csv",
@@ -465,7 +465,7 @@
       "name": "data_quality_checks",
       "parquet_path": "data_quality_checks/data_quality_checks.parquet",
       "rows": 43,
-      "sha256": "9f6e446c90e16dc6c24e4e88e75979bda60e003768538f113348a10c95ff092c"
+      "sha256": "696880e10c7151ecf062584ff3728dc7014241069a1b802638a35470bca31b2d"
     },
     {
       "csv_path": "evidence_readiness/evidence_readiness.csv",
@@ -481,7 +481,7 @@
       "name": "source_drift_report",
       "parquet_path": "source_drift_report/source_drift_report.parquet",
       "rows": 9,
-      "sha256": "14a6b74d9c09ff13ed90a86ca8d97133603bc70454f7d7b81c10da880434306d"
+      "sha256": "71114bd6636467c3ccbe2bb505db9d97bfdb4ca7e9bd381826f0f5faa6eacb5f"
     },
     {
       "csv_path": "data_dictionary/data_dictionary.csv",
@@ -489,7 +489,7 @@
       "name": "data_dictionary",
       "parquet_path": "data_dictionary/data_dictionary.parquet",
       "rows": 276,
-      "sha256": "35d4e3865956cd18e7c94b712cb63c1508a4fde760926b040bb281304bac350a"
+      "sha256": "c3e0835f6e8ecf6fe0e39554c01000a8a7e6f555396f95c6b85f0a740819d832"
     }
   ]
 }
