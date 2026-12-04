@@ -341,7 +341,7 @@ def test_project_sync_retries_transient_gh_failures(monkeypatch, tmp_path: Path)
 
     monkeypatch.setattr("scripts.sync_github_project.shutil.which", lambda _: "/usr/bin/gh")
     monkeypatch.setattr("scripts.sync_github_project.subprocess.run", fake_run)
-    monkeypatch.setattr("scripts.sync_github_project.time.sleep", lambda _: None)
+    monkeypatch.setattr("scripts.sync_github_project.time", SimpleNamespace(sleep=lambda _: None))
 
     assert _run_gh(["api", "status"], root=tmp_path) == {"ok": True}
     assert attempts == 2

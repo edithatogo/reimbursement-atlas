@@ -11,20 +11,22 @@ checksum-bound row-level record.
 ## Current batches
 
 - `permissive_candidate` / `public_derived_candidate`: 152 artefacts, 194438841 bytes
-- `permissive_candidate` / `public_metadata_candidate`: 32 artefacts, 1169865 bytes
+- `permissive_candidate` / `public_metadata_candidate`: 30 artefacts, 1165794 bytes
+- `public_reuse_review` / `public_metadata_candidate`: 2 artefacts, 4029 bytes
 
 Total candidate artefacts: 184. Neutral generated row markers are not approval
 requests; the batch and summary `pending_count` values identify required decisions.
 
 ## Decision ledger snapshot
 
-The companion checksum-bound ledger currently records **184 approved**
-and **0 blocked** decisions. These counts are informational;
+The companion checksum-bound ledger currently records **182 approved**
+and **2 blocked** decisions. These counts are informational;
 they do not change generated queue rows or authorize publication.
 
 ### Blocked rows requiring re-review
 
-- None recorded.
+- `data/seed/runtime_targets.csv` — `6fb97e326962dfce687ff8379f0dab0dfa3dcbbdb6c1896be1dac4cfc10931e4`
+- `data/seed/runtime_targets.jsonl` — `1087ac7847ef069a0ac93065ded089028b149e25a4aa0bed95f31d148e904c08`
 
 ## Required decision fields
 

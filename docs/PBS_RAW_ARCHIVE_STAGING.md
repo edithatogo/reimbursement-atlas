@@ -66,7 +66,7 @@ The superseding report SHA-256 is
 
 ## Bounded operation
 
-Run from the integrated repository root with its Python 3.14 environment:
+For a current authorized rerun, use the integrated repository's Python 3.15.1 environment. The original receipt used Python 3.14:
 
 ```sh
 # Preserve the entire stdout JSON in ignored evidence storage, outside any stage.

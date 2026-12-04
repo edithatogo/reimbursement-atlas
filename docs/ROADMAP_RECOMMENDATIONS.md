@@ -14,7 +14,7 @@ Implementation priorities:
 
 1. Evidence-grade live-source ingestion.
 2. Mojo kernel parity and benchmarking.
-3. Python 3.14 CI target.
+3. Python 3.15.1 CI target.
 4. OSF protocols and reports.
 5. Hugging Face dataset and Space deployment.
 6. RO-Crate/Frictionless/DCAT/Zenodo packaging.
@@ -22,7 +22,7 @@ Implementation priorities:
 8. First policy demonstrators.
 9. GitHub Action SHA pinning and blocking zizmór.
 10. Network-enabled pip-audit and official Pixi validation.
-11. A canary update lane for Python 3.14 patch releases, current Node/Astro dependency bumps, and Mojo toolchain refreshes before they hit the main release branch.
+11. A canary update lane for qualified Python 3.15 patch releases, current Node/Astro dependency bumps, and Mojo toolchain refreshes before they hit the main release branch.
 
 ## v15 implementation recommendation update
 

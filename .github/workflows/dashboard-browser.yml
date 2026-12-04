@@ -27,6 +27,8 @@ jobs:
           cache: npm
           cache-dependency-path: apps/dashboard/package-lock.json
       - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v7.2.1
+      - name: Install locked Python environment
+        run: uv sync --locked --all-extras --python 3.15.1
       - name: Install dashboard dependencies
         working-directory: apps/dashboard
         run: npm ci
@@ -43,9 +45,9 @@ jobs:
         env:
           PYTHONPATH: .:src
         run: |
-          uv run --python 3.14 --no-project --with pydantic==2.13.4 --with defusedxml==0.7.1 \
+          uv run --locked --all-extras \
             python scripts/make_dashboard_review_packet.py
-          uv run --python 3.14 --no-project --with pydantic==2.13.4 --with defusedxml==0.7.1 \
+          uv run --locked --all-extras \
             python scripts/make_dashboard_owner_review_packet.py --refresh
       - name: Upload browser review evidence
         if: always()

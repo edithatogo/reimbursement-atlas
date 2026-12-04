@@ -1,5 +1,14 @@
 # Plan
 
+## Active coordination — 3 December 2026
+
+Chat `01a23b0e-7036-7493-a754-e42b512db5d7` owns branch
+`codex/reimbursement-security-python315-20261203`. The exact local checkout and ownership scope
+are retained in ignored `data/local/codex-315-integration-20261203/ownership.json`. This lane
+converges the dashboard and Python dependency updates, Python 3.15.1, and related checks. It
+does not own native datasets, publication, credentials, or the original checkout's runtime.
+Next: regenerate affected evidence and qualify the exact head through the protected checks.
+
 - [x] Review #798, regenerate dashboard SBOM and downstream evidence, validate and merge.
 - [ ] Review #799 against updated main, regenerate Python evidence, validate and merge.
 - [ ] Review #800 against updated main, regenerate action inventory, validate and merge.
