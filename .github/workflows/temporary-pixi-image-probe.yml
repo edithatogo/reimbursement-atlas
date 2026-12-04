@@ -33,6 +33,9 @@ jobs:
           docker run --rm --entrypoint sh -v "$GITHUB_WORKSPACE:/workspace" -w /workspace \
             ghcr.io/prefix-dev/pixi:0.86.0 -c '
               set -eu
+              cat /etc/os-release
+              apt-get update
+              apt-get install -y --no-install-recommends build-essential
               pixi install --locked
               test "$(pixi run python -c "import sys; print(\".\".join(map(str, sys.version_info[:3])))")" = 3.15.2
               pixi run python -c "import pyarrow; print(\"PyArrow\", pyarrow.__version__)"
