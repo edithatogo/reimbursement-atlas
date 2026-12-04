@@ -1998,7 +1998,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "medallion_artifacts",
-      "sha256": "6d647c4903497e412a690b603f5dfdd2f599202f4a28dc9c09e032b47f809e65"
+      "sha256": "42412afb8699ff0d4a426ff1b0e33a9879f4f29661676ecd3a937253e8766816"
     },
     {
       "@id": "data/derived/medallion/medallion_artifacts.csv",
@@ -2007,7 +2007,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "medallion_artifacts",
-      "sha256": "40e3784f66f57f5c0e6ee3bcfc0874593bdb2b4786e837bc14f3d8e07ac95585"
+      "sha256": "ff205779781efc71eba60deae51bdff8b1a61525da5b50445ab6491afdfa816d"
     },
     {
       "@id": "data/derived/medallion/promotion_decisions.jsonl",
