@@ -264,16 +264,16 @@
       "jsonl_path": "repo_workflow_uses/repo_workflow_uses.jsonl",
       "name": "repo_workflow_uses",
       "parquet_path": "repo_workflow_uses/repo_workflow_uses.parquet",
-      "rows": 119,
-      "sha256": "2630f05a3f7bc2b5d09be3b0d02c4d25129d20eb68bc7b2d2589e8f2a20d20cb"
+      "rows": 122,
+      "sha256": "a0fac6cfebc23f68630701dd6abfad2c52359361212686430327529946db25dd"
     },
     {
       "csv_path": "repo_workflow_policy/repo_workflow_policy.csv",
       "jsonl_path": "repo_workflow_policy/repo_workflow_policy.jsonl",
       "name": "repo_workflow_policy",
       "parquet_path": "repo_workflow_policy/repo_workflow_policy.parquet",
-      "rows": 104,
-      "sha256": "f712aa1e20d4e1a9ffa77cf72a3f72df1a34ac98b7d8b19135331f1fe33a6340"
+      "rows": 108,
+      "sha256": "dcb38b3369569fd87fb65dec76f3a6363c5ce2800123b9cfa0b34b755e27dffa"
     },
     {
       "csv_path": "repo_automation_controls/repo_automation_controls.csv",
@@ -353,7 +353,7 @@
       "name": "release_readiness_gates",
       "parquet_path": "release_readiness_gates/release_readiness_gates.parquet",
       "rows": 45,
-      "sha256": "56e189565702b5f3d4f1fdd2b1641a37a8dc2eaaae3856b60aa310c3ba742b8a"
+      "sha256": "dc19e882d84ec5ae1d63a0f4bcea9234231aa6ced1fcd6cc0c9a148d388c9921"
     },
     {
       "csv_path": "source_download_plans/source_download_plans.csv",
@@ -489,7 +489,7 @@
       "name": "data_dictionary",
       "parquet_path": "data_dictionary/data_dictionary.parquet",
       "rows": 276,
-      "sha256": "5a59590f719907d7f827f1281bdf538a2c70447a9181516c858c33ea5a55871f"
+      "sha256": "35d4e3865956cd18e7c94b712cb63c1508a4fde760926b040bb281304bac350a"
     }
   ]
 }

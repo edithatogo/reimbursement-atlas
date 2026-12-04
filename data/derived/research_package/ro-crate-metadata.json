@@ -1724,38 +1724,38 @@
     {
       "@id": "data/derived/repo_automation/workflow_uses.jsonl",
       "@type": "File",
-      "contentSize": 42588,
+      "contentSize": 43654,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "workflow_uses",
-      "sha256": "2630f05a3f7bc2b5d09be3b0d02c4d25129d20eb68bc7b2d2589e8f2a20d20cb"
+      "sha256": "a0fac6cfebc23f68630701dd6abfad2c52359361212686430327529946db25dd"
     },
     {
       "@id": "data/derived/repo_automation/workflow_uses.csv",
       "@type": "File",
-      "contentSize": 25663,
+      "contentSize": 26300,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "workflow_uses",
-      "sha256": "8f6df2160ece0b9e2edb7f6c9af5966d1fad90d2e950a20469e32b4f6056826d"
+      "sha256": "f452122a4800fdfbd7c69611ee08b883378a4eecb54fd4f9b613f5100dbc6239"
     },
     {
       "@id": "data/derived/repo_automation/workflow_policy.jsonl",
       "@type": "File",
-      "contentSize": 35546,
+      "contentSize": 36899,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "workflow_policy",
-      "sha256": "f712aa1e20d4e1a9ffa77cf72a3f72df1a34ac98b7d8b19135331f1fe33a6340"
+      "sha256": "dcb38b3369569fd87fb65dec76f3a6363c5ce2800123b9cfa0b34b755e27dffa"
     },
     {
       "@id": "data/derived/repo_automation/workflow_policy.csv",
       "@type": "File",
-      "contentSize": 24791,
+      "contentSize": 25728,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "workflow_policy",
-      "sha256": "fa1aa335fc9e056ec6b1a78f16dd2b68c6d2257c7ea6fb7569fae19a5afb73c5"
+      "sha256": "fe6d2d8643012abb19ad61bf49e8dbb63197ccfc22911cd6794cf36f6db7ccb2"
     },
     {
       "@id": "data/derived/repo_automation/automation_controls.jsonl",
@@ -2079,7 +2079,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "release_gates",
-      "sha256": "56e189565702b5f3d4f1fdd2b1641a37a8dc2eaaae3856b60aa310c3ba742b8a"
+      "sha256": "dc19e882d84ec5ae1d63a0f4bcea9234231aa6ced1fcd6cc0c9a148d388c9921"
     },
     {
       "@id": "data/derived/release_readiness/release_gates.csv",
@@ -2088,7 +2088,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "release_gates",
-      "sha256": "2bf67afff9dabfcd5cb5f5f9168b365f7b259672d853b48cf6e014feb0a1538c"
+      "sha256": "73e6410bb5b68601793a59496306cb70c5e1081b1f28b8623ec76cc75d45d4a2"
     },
     {
       "@id": "data/derived/v13_validation_run.json",
@@ -2367,7 +2367,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "data_dictionary",
-      "sha256": "5a59590f719907d7f827f1281bdf538a2c70447a9181516c858c33ea5a55871f"
+      "sha256": "35d4e3865956cd18e7c94b712cb63c1508a4fde760926b040bb281304bac350a"
     },
     {
       "@id": "data/derived/data_dictionary/data_dictionary.csv",
@@ -2376,7 +2376,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "data_dictionary",
-      "sha256": "89af25747e1d9015708229af76508a4a763f880a74a65f1464ab4dc1ad14a3d7"
+      "sha256": "c11b734d80d53636b38d20cfe53153c499d87a1949c8aa39f76315af083fff33"
     },
     {
       "@id": "data/derived/data_dictionary/summary.json",
@@ -2385,7 +2385,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "json",
       "name": "summary",
-      "sha256": "a9a2fcf9522586c8797e9833d846424e06103aefb35e89d8ce4063d0a084770b"
+      "sha256": "9e7c565c57523bd2bb9e382dd7164698d049406819dc32acbafd3008ca57662e"
     },
     {
       "@id": "infra/huggingface/DATASET_CARD.md",
