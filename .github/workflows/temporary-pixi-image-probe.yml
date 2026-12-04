@@ -1,0 +1,39 @@
+name: Temporary Pixi devcontainer image probe
+
+on:
+  push:
+    branches: [codex/pixi-image-probe-20261204]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: temporary-pixi-image-probe-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  pixi-image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Pull and identify the requested image
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/heads/codex/pixi-image-probe-20261204
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          docker pull --platform linux/amd64 ghcr.io/prefix-dev/pixi:0.86.0
+          docker image inspect ghcr.io/prefix-dev/pixi:0.86.0 --format '{{index .RepoDigests 0}}'
+          test "$(docker run --rm --entrypoint pixi ghcr.io/prefix-dev/pixi:0.86.0 --version)" = 'pixi 0.86.0'
+      - name: Install the locked project environment in the image
+        run: |
+          set -euo pipefail
+          docker run --rm --entrypoint sh -v "$GITHUB_WORKSPACE:/workspace" -w /workspace \
+            ghcr.io/prefix-dev/pixi:0.86.0 -c '
+              set -eu
+              pixi install --locked
+              test "$(pixi run python -c "import sys; print(\".\".join(map(str, sys.version_info[:3])))")" = 3.15.2
+              pixi run python -c "import pyarrow; print(\"PyArrow\", pyarrow.__version__)"
+            '
