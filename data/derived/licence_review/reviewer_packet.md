@@ -12,7 +12,7 @@ checksum-bound row-level record.
 
 - `permissive_candidate` / `public_derived_candidate`: 152 artefacts, 194438841 bytes
 - `permissive_candidate` / `public_metadata_candidate`: 30 artefacts, 1165794 bytes
-- `public_reuse_review` / `public_metadata_candidate`: 2 artefacts, 4029 bytes
+- `public_reuse_review` / `public_metadata_candidate`: 2 artefacts, 4035 bytes
 
 Total candidate artefacts: 184. Neutral generated row markers are not approval
 requests; the batch and summary `pending_count` values identify required decisions.
@@ -25,8 +25,8 @@ they do not change generated queue rows or authorize publication.
 
 ### Blocked rows requiring re-review
 
-- `data/seed/runtime_targets.csv` — `6fb97e326962dfce687ff8379f0dab0dfa3dcbbdb6c1896be1dac4cfc10931e4`
-- `data/seed/runtime_targets.jsonl` — `1087ac7847ef069a0ac93065ded089028b149e25a4aa0bed95f31d148e904c08`
+- `data/seed/runtime_targets.csv` — `7f7a38ec351377b2ff068f0212089e6a1c85ac5545b3f8b589cde10469686053`
+- `data/seed/runtime_targets.jsonl` — `2292ea3ac72221cb12eb1e9936b32c65aeffb558f08fcdf6139a425ca7cb85cb`
 
 ## Required decision fields
 

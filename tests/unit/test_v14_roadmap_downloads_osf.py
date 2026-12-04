@@ -37,7 +37,7 @@ def test_v14_seed_tables_are_loadable() -> None:
     assert load_output_artifact_plans()
     runtime_targets = {target.id: target for target in load_runtime_targets()}
     assert runtime_targets["rt_mojo"].name == "Mojo"
-    assert runtime_targets["rt_python315"].version_target == "3.15.1"
+    assert runtime_targets["rt_python315"].version_target == "3.15.2"
 
 
 def _source_file(**overrides: object) -> SourceFileRecord:

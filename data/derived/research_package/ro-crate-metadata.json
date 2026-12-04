@@ -1112,20 +1112,20 @@
     {
       "@id": "data/seed/runtime_targets.jsonl",
       "@type": "File",
-      "contentSize": 2350,
+      "contentSize": 2353,
       "description": "Metadata/seed artefact; review source URLs and licence notes before external publication.",
       "encodingFormat": "jsonl",
       "name": "runtime_targets",
-      "sha256": "1087ac7847ef069a0ac93065ded089028b149e25a4aa0bed95f31d148e904c08"
+      "sha256": "2292ea3ac72221cb12eb1e9936b32c65aeffb558f08fcdf6139a425ca7cb85cb"
     },
     {
       "@id": "data/seed/runtime_targets.csv",
       "@type": "File",
-      "contentSize": 1679,
+      "contentSize": 1682,
       "description": "Metadata/seed artefact; review source URLs and licence notes before external publication.",
       "encodingFormat": "csv",
       "name": "runtime_targets",
-      "sha256": "6fb97e326962dfce687ff8379f0dab0dfa3dcbbdb6c1896be1dac4cfc10931e4"
+      "sha256": "7f7a38ec351377b2ff068f0212089e6a1c85ac5545b3f8b589cde10469686053"
     },
     {
       "@id": "data/seed/source_readiness.csv",
@@ -1998,7 +1998,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "medallion_artifacts",
-      "sha256": "185a20c6336484c9024e339fb4687ee4f5bcf322055f3bbf057dbcb9960a7797"
+      "sha256": "6d647c4903497e412a690b603f5dfdd2f599202f4a28dc9c09e032b47f809e65"
     },
     {
       "@id": "data/derived/medallion/medallion_artifacts.csv",
@@ -2007,7 +2007,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "medallion_artifacts",
-      "sha256": "cf027057f89853170fe9dd7cce8350908ca036f847378287592d5ff0e3965078"
+      "sha256": "40e3784f66f57f5c0e6ee3bcfc0874593bdb2b4786e837bc14f3d8e07ac95585"
     },
     {
       "@id": "data/derived/medallion/promotion_decisions.jsonl",

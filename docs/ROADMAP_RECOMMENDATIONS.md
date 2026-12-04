@@ -14,7 +14,7 @@ Implementation priorities:
 
 1. Evidence-grade live-source ingestion.
 2. Mojo kernel parity and benchmarking.
-3. Python 3.15.1 CI target.
+3. Python 3.15.2 CI target.
 4. OSF protocols and reports.
 5. Hugging Face dataset and Space deployment.
 6. RO-Crate/Frictionless/DCAT/Zenodo packaging.
