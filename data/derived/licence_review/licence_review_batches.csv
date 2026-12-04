@@ -1,4 +1,4 @@
 approved_count,artifact_count,blocked_count,licence_gate,pending_count,publication_scope,raw_payload_count,review_action,total_byte_size
 152,152,0,permissive_candidate,0,public_derived_candidate,0,No new approval required for current checksums,194438841
 30,30,0,permissive_candidate,0,public_metadata_candidate,0,No new approval required for current checksums,1165794
-0,2,2,public_reuse_review,0,public_metadata_candidate,0,Accountable review required before publication consideration,4029
+0,2,2,public_reuse_review,0,public_metadata_candidate,0,Accountable review required before publication consideration,4035

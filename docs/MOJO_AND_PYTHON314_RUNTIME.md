@@ -1,11 +1,11 @@
-# Mojo-first runtime and Python 3.15.1 posture
+# Mojo-first runtime and Python 3.15.2 posture
 
 The project uses a stable-core/frontier-edge design.
 
 - **Mojo** is the performance-kernel layer for fixed-width tokenisation, fuzzy prefiltering, vector pre-processing and future high-throughput graph construction.
-- **Python 3.15.1** is the active orchestration/runtime target for CLI, API, MCP, data contracts and packaging.
-- Use an explicitly selected repo-local Python 3.15.1 environment and the current locked dependencies.
-- GitHub Actions is configured for Python 3.15.1; exact-head hosted and full local qualification remain separate checks.
+- **Python 3.15.2** is the active orchestration/runtime target for CLI, API, MCP, data contracts and packaging.
+- Use an explicitly selected repo-local Python 3.15.2 environment and the current locked dependencies.
+- GitHub Actions is configured for Python 3.15.2; exact-head hosted and full local qualification remain separate checks.
 
 The repo records this in `data/seed/runtime_targets.*`. Earlier Python 3.14 receipts and this document's historical filename are retained for traceability.
 

@@ -7,7 +7,7 @@ required_status_checks:
   contexts:
     - python
     - dashboard
-    - python315-runtime (3.15.1)
+    - python315-runtime (3.15.2)
     - local-quality-gates
     - generated-artifacts
     - readiness

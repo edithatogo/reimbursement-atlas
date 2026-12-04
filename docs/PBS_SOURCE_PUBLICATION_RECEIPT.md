@@ -49,7 +49,7 @@ structural JSON Schema. Runtime validation additionally enforces cross-field
 revision, manifest, count, preservation and omission invariants. Unknown fields,
 boolean/numeric coercions and duplicate JSON keys fail closed.
 
-For a current check, use the isolated worktree's Python 3.15.1 environment:
+For a current check, use the isolated worktree's Python 3.15.2 environment:
 
 ```sh
 PYTHONPATH=src:. python scripts/check_pbs_publication_receipt.py \

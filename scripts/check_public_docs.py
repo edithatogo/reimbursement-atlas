@@ -147,7 +147,7 @@ def validate_public_docs(root: Path) -> list[str]:  # ruff:ignore[too-many-branc
         errors.append("README must state that the current product is not evidence-ready")
     if status.get("publication", {}).get("status") == "gated" and "manual" not in readme.lower():
         errors.append("README must describe gated publication as manual")
-    if ">=3.15.1,<3.16" not in (root / "pyproject.toml").read_text(encoding="utf-8"):
+    if ">=3.15.2,<3.16" not in (root / "pyproject.toml").read_text(encoding="utf-8"):
         errors.append("README runtime claim cannot be verified against pyproject.toml")
     if "Apache License" not in license_text or "Version 2.0" not in license_text:
         errors.append("LICENSE must contain the canonical Apache License, Version 2.0 text")
