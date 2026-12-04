@@ -327,6 +327,9 @@ def test_catalogue_only_handoff_remains_unacquired(handoff):
     ("collection", "field", "value"),
     [
         ("acquisition_receipts", "retrieved_at", "2026-12-01T00:00:00Z"),
+        ("acquisition_receipts", "source_published_at", "2099-01-01T00:00:00Z"),
+        ("acquisition_receipts", "source_published_at", "2026-11-27T10:00:01+10:00"),
+        ("acquisition_receipts", "source_published_at", "2026-11-28"),
         ("evidence", "fixity_verified_at", "2026-11-26T00:00:00Z"),
         ("evidence", "fixity_verified_at", "2026-12-01T00:00:00Z"),
         ("source_index", "indexed_at", "2026-12-01"),
@@ -342,7 +345,14 @@ def test_receipt_chronology_cannot_claim_future_or_earlier_fixity(
 
 def test_chronology_respects_timezone_and_date_precision(handoff):
     handoff["acquisition_receipts"][0]["retrieved_at"] = "2026-11-27T10:00:00+10:00"
+    handoff["acquisition_receipts"][0]["source_published_at"] = "2026-11-27T10:00:00+10:00"
     handoff["source_index"][0]["indexed_at"] = "2026-11-27"
+    CasemixHandoff.model_validate(handoff)
+
+
+@pytest.mark.parametrize("published", ["2026-11-26T23:59:59Z", "2026-11-27"])
+def test_source_publication_can_precede_or_match_envelope(handoff, published):
+    handoff["acquisition_receipts"][0]["source_published_at"] = published
     CasemixHandoff.model_validate(handoff)
 
 

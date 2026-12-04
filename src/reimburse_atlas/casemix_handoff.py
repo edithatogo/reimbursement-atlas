@@ -177,6 +177,7 @@ def _validate_acquisition(handoff: CasemixHandoff) -> None:
         _ordered(row.retrieved_at, handoff.generated_at)
         if row.source_published_at is not None:
             _timestamp(row.source_published_at)
+            _ordered(row.source_published_at, handoff.generated_at)
         key = (row.source_id, row.source_version_id)
         _require(key in index, "B1 source/version mismatch")
         _require(row.rights_state == index[key].rights_state, "B1 rights mismatch")
