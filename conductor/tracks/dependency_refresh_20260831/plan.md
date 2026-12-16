@@ -108,3 +108,29 @@ diff byte-identical (SHA-256
 Both generated SBOM payloads also match a fresh in-memory build from their
 respective lockfiles. Final Ruff lint passed and format-check accepted all
 1,148 files. No push or PR merge was performed by this preparation pass.
+
+
+## PR #894 dependency review repair — 17 December 2026
+
+The review-queue repair retains Astro 7.5.1, React integration 7.1.10 and
+Cosmograph 2.6.1. The npm-generated lock selects css-what 8.1.0, and the
+existing YAML compatibility package now reports its actual 5.6.0 target.
+The dashboard explicitly requires Node 24 or newer, matching its current CI.
+
+- [x] Native npm 11.21.3 lock regeneration and clean installation on Node
+  24.24.0; four dependency tests pass, including real SVGO stylesheet parsing.
+- [x] npm audit of the complete lock reports zero vulnerabilities.
+- [x] Confirm no source, test or script imports the unused Python orjson
+  dependency, remove its declaration, and regenerate uv.lock with uv 0.13.15
+  on CPython 3.15.2. The resolver removes only orjson 3.13.0.
+- [ ] Regenerate and review the native Pixi lock. Local resolution exceeded
+  this workspace's resource limits; a temporary read-only hosted generator
+  provides a candidate artifact, without writing repository contents.
+- [ ] Complete native full local-quality, generated-evidence convergence,
+  dashboard build/browser validation and protected hosted checks on the final
+  head. The local Astro check was killed for memory exhaustion.
+- [ ] Remove the temporary generator before merge, verify the merged tree,
+  and prune the branch.
+
+Source rights, historical receipts and publication acceptance retain their
+existing scope. These maintenance results do not close external release gates.

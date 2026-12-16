@@ -111,3 +111,35 @@ jobs:
         run: uv run --locked --all-extras python scripts/make_mojo_parity_report.py
       - name: Fuzzy prefilter benchmark
         run: uv run --locked --all-extras python scripts/make_fuzzy_prefilter_benchmark.py
+
+  native-lock-candidate:
+    if: github.event_name == 'pull_request' && github.head_ref == 'renovate/dashboard-dependencies'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+      - uses: prefix-dev/setup-pixi@f00437f565399d418b0acc85936d12c1fb668347 # v0.10.1
+        with:
+          pixi-version: v0.87.0
+          run-install: false
+          cache: false
+      - name: Generate candidate with native resolver
+        run: |
+          pixi --version
+          pixi lock --concurrent-solves 1 --concurrent-downloads 2
+          mkdir -p "$RUNNER_TEMP/pixi-lock-candidate"
+          cp pixi.lock "$RUNNER_TEMP/pixi-lock-candidate/"
+          git rev-parse HEAD > "$RUNNER_TEMP/pixi-lock-candidate/source-head.txt"
+          sha256sum pyproject.toml pixi.lock > "$RUNNER_TEMP/pixi-lock-candidate/sha256sums.txt"
+          pixi --version > "$RUNNER_TEMP/pixi-lock-candidate/resolver-version.txt"
+          git diff --stat
+      - name: Upload candidate for review
+        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
+        with:
+          name: pixi-lock-candidate
+          path: ${{ runner.temp }}/pixi-lock-candidate/
+          if-no-files-found: error
+          retention-days: 7
