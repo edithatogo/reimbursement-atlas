@@ -108,3 +108,19 @@ diff byte-identical (SHA-256
 Both generated SBOM payloads also match a fresh in-memory build from their
 respective lockfiles. Final Ruff lint passed and format-check accepted all
 1,148 files. No push or PR merge was performed by this preparation pass.
+
+## PR #836 workflow inventory repair — 17 December 2026
+
+The action update at `4f5fcad9c7228df46b6468d63f00b9c25007c1e3` left
+eight workflow-inventory projections and linked checksum descriptors stale.
+The retained `generated-artifacts` job produced the matching eight-file diff;
+its companion deterministic-regeneration job reported the same file set.
+The repair applies that generated output without changing source rights,
+approval records, workflow checks or data claims.
+
+Focused local validation on Python 3.12.16 independently ran the repository's
+workflow scanner over all 122 action references, matched both CSV/JSONL
+projections byte-for-byte, and verified the five package/seed checksum links.
+The full Python 3.15.2/Pixi local-quality gate was unavailable in this workspace
+and remains an acceptance requirement. Protected current-head hosted checks
+and merge verification remain pending; this preparation is not acceptance.
