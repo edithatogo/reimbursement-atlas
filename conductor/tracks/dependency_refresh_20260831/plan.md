@@ -123,14 +123,27 @@ The dashboard explicitly requires Node 24 or newer, matching its current CI.
 - [x] Confirm no source, test or script imports the unused Python orjson
   dependency, remove its declaration, and regenerate uv.lock with uv 0.13.15
   on CPython 3.15.2. The resolver removes only orjson 3.13.0.
-- [ ] Regenerate and review the native Pixi lock. Local resolution exceeded
-  this workspace's resource limits; a temporary read-only hosted generator
-  provides a candidate artifact, without writing repository contents.
+- [x] Adopt the real Pixi 0.87.0 native output from successful run
+  49932155852, job 153898303048, artifact 17065160162. Verify the artifact's
+  source head, manifest digest and archive digest before adoption. Its only
+  dependency change removes orjson 3.11.9 from all 21 environment/platform
+  combinations; the other 500 package records are byte-identical after parsing.
+  Pixi also normalizes the three Unix virtual-package identifiers.
+- [x] Hosted dashboard build/audit and CPython 3.15.2 runtime checks passed
+  on the generator source head 30dc643d698582f1e61db60021e73e3d09eed6ea.
+- [x] Remove the temporary read-only candidate generator after adopting its output.
 - [ ] Complete native full local-quality, generated-evidence convergence,
-  dashboard build/browser validation and protected hosted checks on the final
-  head. The local Astro check was killed for memory exhaustion.
-- [ ] Remove the temporary generator before merge, verify the merged tree,
-  and prune the branch.
+  browser validation and protected hosted checks on the final head.
+- [ ] Verify the merged tree and prune the branch.
+
+Artifact archive SHA-256:
+`5bb8ebb7262ddc17449f7ba5f653a86699e35ba45684335410814555125d154e`.
+Reviewed pyproject.toml SHA-256:
+`3f82fbbe2e20da99c7edb9c18f1085756b2650b78128f3152837cba49c040be6`.
+Adopted pixi.lock SHA-256:
+`fd9c4bed25ee800fc4887c54f21c05b6655ec1f00b4ff90a67b0316eec9a0ab0`.
+These receipts establish candidate generation and review; final full quality
+and hosted validation remain pending.
 
 Source rights, historical receipts and publication acceptance retain their
 existing scope. These maintenance results do not close external release gates.
