@@ -111,3 +111,4 @@ jobs:
         run: uv run --locked --all-extras python scripts/make_mojo_parity_report.py
       - name: Fuzzy prefilter benchmark
         run: uv run --locked --all-extras python scripts/make_fuzzy_prefilter_benchmark.py
+
