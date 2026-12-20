@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from reimburse_atlas.automation import (
     automation_control_records,
     classify_action_pin,
@@ -92,3 +94,24 @@ def test_automation_controls_are_stable_for_repo_root() -> None:
         "local_quality_orchestrator",
     }
     assert expected <= ids
+
+
+@pytest.mark.parametrize(
+    ("command", "expected"),
+    [
+        ("pixi run coverage", "implemented"),
+        ("pixi run --locked coverage", "implemented"),
+        ("pixi run --locked coverage-report", "partial"),
+        ("echo coverage", "partial"),
+    ],
+)
+def test_python_quality_control_recognises_coverage_task(
+    tmp_path: Path, command: str, expected: str
+) -> None:
+    workflow_dir = tmp_path / ".github" / "workflows"
+    workflow_dir.mkdir(parents=True)
+    (workflow_dir / "ci.yml").write_text(f"jobs:\n  test:\n    steps:\n      - run: {command}\n")
+    control = next(
+        row for row in automation_control_records(tmp_path) if row.id == "ci_python_quality"
+    )
+    assert control.status == expected

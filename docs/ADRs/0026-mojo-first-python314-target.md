@@ -1,5 +1,7 @@
 # ADR 0026: Mojo-first kernels with Python 3.14 orchestration target
 
+Historical decision: the active runtime target was subsequently changed to Python 3.15.1; see [the current runtime posture](../MOJO_AND_PYTHON314_RUNTIME.md). The original decision below is retained for provenance.
+
 Status: accepted
 
 ## Decision

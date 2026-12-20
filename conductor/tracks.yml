@@ -1,6 +1,15 @@
 version: 1
-updated: "2026-08-31"
+updated: "2026-11-29"
 tracks:
+  - id: casemix_intake_code_20261129
+    title: "Casemix intake software"
+    priority: must
+    phase: implementation
+    workstream: integration
+    goal: "Validate generic metadata envelopes with strict provenance, chronology and promotion boundaries using synthetic fixtures."
+    spec: "conductor/tracks/casemix_intake_code_20261129/spec.md"
+    plan: "conductor/tracks/casemix_intake_code_20261129/plan.md"
+    issues: [880]
   - id: track_pbs_raw_archive_20260831
     title: "PBS source archive staging and early-schema evidence"
     priority: must

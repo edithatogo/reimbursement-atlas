@@ -36,6 +36,8 @@ True,from,14,Layer dependency respects inward/downward architecture.,interface,r
 True,from,18,Layer dependency respects inward/downward architecture.,orchestration,reimburse_atlas.architecture,foundation,reimburse_atlas.io
 True,from,19,Layer dependency respects inward/downward architecture.,orchestration,reimburse_atlas.architecture,foundation,reimburse_atlas.registry
 True,from,12,Layer dependency respects inward/downward architecture.,foundation,reimburse_atlas.backfill_replay,foundation,reimburse_atlas.models
+True,from,17,Layer dependency respects inward/downward architecture.,foundation,reimburse_atlas.casemix_handoff,foundation,reimburse_atlas.medallion
+True,from,24,Layer dependency respects inward/downward architecture.,foundation,reimburse_atlas.casemix_handoff,foundation,reimburse_atlas.models
 True,from,14,Layer dependency respects inward/downward architecture.,interface,reimburse_atlas.cli,orchestration,reimburse_atlas.acquisition_pack
 True,from,19,Layer dependency respects inward/downward architecture.,interface,reimburse_atlas.cli,analysis,reimburse_atlas.analysis
 True,from,20,Layer dependency respects inward/downward architecture.,interface,reimburse_atlas.cli,orchestration,reimburse_atlas.automation

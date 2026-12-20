@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import Papa from "papaparse";
+import { parseFrontmatter } from "@astrojs/internal-helpers/frontmatter";
 import yaml, { load } from "../../vendor/js-yaml-compat/index.mjs";
 
 const loadCommonJs = createRequire(import.meta.url);
@@ -15,9 +16,9 @@ const lock = JSON.parse(
 
 test("compatible pins and the YAML alias remain synchronized in the lockfile", () => {
   for (const [name, version] of Object.entries({
-    astro: "7.2.9",
-    "@cosmograph/react": "2.5.1",
-    papaparse: "5.7.0",
+    astro: "7.4.13",
+    "@cosmograph/react": "2.6.0",
+    papaparse: "5.7.1",
     typescript: "6.0.3",
   })) {
     assert.equal(manifest.dependencies[name], version);
@@ -32,17 +33,20 @@ test("compatible pins and the YAML alias remain synchronized in the lockfile", (
   );
   assert.equal(lock.packages["node_modules/js-yaml-orig"].version, "5.4.1");
   assert.equal(wrapper.version, "5.4.1-compat.0");
-  assert.equal(lock.packages["node_modules/js-yaml"].link, true);
+  // Astro 7.4 uses `yaml`; fail if a future dependency reintroduces js-yaml
+  // without an explicit compatibility review.
+  assert.equal(lock.packages["node_modules/js-yaml"], undefined);
+  assert.deepEqual(
+    Object.entries(lock.packages)
+      .filter(([, entry]) => entry.dependencies?.["js-yaml"])
+      .map(([name]) => name),
+    [],
+  );
   assert.equal(manifest.overrides["js-yaml"], "file:vendor/js-yaml-compat");
 });
 
 test("YAML wrapper supports ESM named/default and CommonJS load/dump", () => {
   const common = loadCommonJs("../../vendor/js-yaml-compat/index.cjs");
-  // Verify the override through its real consumer, not just a direct vendor import.
-  const astroRequire = createRequire(
-    loadCommonJs.resolve("astro/package.json"),
-  );
-  assert.equal(astroRequire("js-yaml").load, common.load);
   const source = "title: Dashboard\nenabled: true\nitems:\n  - code: '001'\n";
   const expected = {
     title: "Dashboard",
@@ -55,6 +59,10 @@ test("YAML wrapper supports ESM named/default and CommonJS load/dump", () => {
     assert.throws(() => api.load("value: [unterminated"));
   }
   assert.deepEqual(load(source), expected);
+  // Exercise the parser Astro actually uses for its content frontmatter.
+  const parsed = parseFrontmatter(`---\n${source}---\nBody`);
+  assert.deepEqual(parsed.frontmatter, expected);
+  assert.throws(() => parseFrontmatter("---\nvalue: [unterminated\n---\nBody"));
 });
 
 test("PapaParse preserves dashboard CSV headers, quoted content and string identifiers", () => {

@@ -1,0 +1,38 @@
+name: FAIR research software assessment
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: fair-software-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  fair-software:
+    name: FAIR software advisory assessment
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.15.2'
+      - uses: astral-sh/setup-uv@20cfd1bf945f4377ade1205e4dbc17946fc9a30d # v10.0.1
+      - name: Install the locked assessment tools
+        run: |
+          python -c 'import sys; assert sys.version_info[:3] == (3, 15, 2), sys.version'
+          uv sync --locked --project .github/fair-assessment --python 3.15.2
+      - name: Assess fair-software.eu recommendations
+        continue-on-error: true
+        env:
+          PYCHARM_HOSTED: "1"
+          REPOSITORY_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: .github/fair-assessment/.venv/bin/howfairis "$REPOSITORY_URL"

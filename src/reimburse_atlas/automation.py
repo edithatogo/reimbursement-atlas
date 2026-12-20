@@ -156,7 +156,9 @@ def automation_control_records(root: Path) -> list[AutomationControlRecord]:
         _control(
             "ci_python_quality",
             "quality",
-            "implemented" if "pixi run coverage" in workflow_text else "partial",
+            "implemented"
+            if re.search(r"\bpixi\s+run\s+(?:--locked\s+)?coverage(?:\s|$)", workflow_text)
+            else "partial",
             ".github/workflows/ci.yml",
             "hardened",
             "Keep coverage threshold above 90% and add per-module deltas when the codebase grows.",
