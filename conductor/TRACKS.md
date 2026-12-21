@@ -1,5 +1,8 @@
 # Project Tracks
 
+- [ ] **Track: Casemix intake software**
+  *Link: [./tracks/casemix_intake_code_20261129/index.md](./tracks/casemix_intake_code_20261129/index.md)*
+
 - [x] **Track: PBS source archive staging and early-schema evidence**
   *Link: [./archive/track_pbs_raw_archive_20260831/index.md](./archive/track_pbs_raw_archive_20260831/index.md)*
 

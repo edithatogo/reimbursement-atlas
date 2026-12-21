@@ -1,3 +1,3 @@
 bom_format,component_count,ecosystem,name,sha256,spec_version
 CycloneDX,138,python,reimbursement-atlas-python,501b4ce8b1cbd80087009623f22780345b8bd90a260e9b7956f90a04952ccdce,1.6
-CycloneDX,532,npm,reimbursement-atlas-dashboard,886ae3afa5241a1809676bf79d380d8c9afb0e50e43f2bf7433976f47f5aecfb,1.6
+CycloneDX,484,npm,reimbursement-atlas-dashboard,6043839b3685259d2086d5a1ad4e7dd7434dbc8c86649ebc6f75d095a29d19a5,1.6
