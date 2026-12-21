@@ -264,8 +264,8 @@
       "jsonl_path": "repo_workflow_uses/repo_workflow_uses.jsonl",
       "name": "repo_workflow_uses",
       "parquet_path": "repo_workflow_uses/repo_workflow_uses.parquet",
-      "rows": 122,
-      "sha256": "a0fac6cfebc23f68630701dd6abfad2c52359361212686430327529946db25dd"
+      "rows": 119,
+      "sha256": "62fe5fc24884d7a994b1ee11a623e0a0f834076523a1c5c34225d968a4d7fb23"
     },
     {
       "csv_path": "repo_workflow_policy/repo_workflow_policy.csv",
@@ -273,7 +273,7 @@
       "name": "repo_workflow_policy",
       "parquet_path": "repo_workflow_policy/repo_workflow_policy.parquet",
       "rows": 108,
-      "sha256": "dcb38b3369569fd87fb65dec76f3a6363c5ce2800123b9cfa0b34b755e27dffa"
+      "sha256": "194f8d82c1ccabcf08766b85e7b4f3fdcbde6a2aed51c2ffe926882b1fc99135"
     },
     {
       "csv_path": "repo_automation_controls/repo_automation_controls.csv",
@@ -297,7 +297,7 @@
       "name": "repo_action_pin_resolution",
       "parquet_path": "repo_action_pin_resolution/repo_action_pin_resolution.parquet",
       "rows": 119,
-      "sha256": "fdc8f9aaaf9c6e90d0e2ac895705102c4f8f54800caa6ad9a890193589314136"
+      "sha256": "0b4fb84f4844cee116e7b7095c0b98ce23760b89ab4ae74d33d4bcb62890edaf"
     },
     {
       "csv_path": "sbom_summary/sbom_summary.csv",
