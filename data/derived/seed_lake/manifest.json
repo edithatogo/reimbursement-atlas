@@ -297,7 +297,7 @@
       "name": "repo_action_pin_resolution",
       "parquet_path": "repo_action_pin_resolution/repo_action_pin_resolution.parquet",
       "rows": 119,
-      "sha256": "fdc8f9aaaf9c6e90d0e2ac895705102c4f8f54800caa6ad9a890193589314136"
+      "sha256": "0b4fb84f4844cee116e7b7095c0b98ce23760b89ab4ae74d33d4bcb62890edaf"
     },
     {
       "csv_path": "sbom_summary/sbom_summary.csv",

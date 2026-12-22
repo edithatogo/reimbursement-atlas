@@ -1796,20 +1796,20 @@
     {
       "@id": "data/derived/repo_automation/action_pin_resolution.jsonl",
       "@type": "File",
-      "contentSize": 40649,
+      "contentSize": 40634,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "action_pin_resolution",
-      "sha256": "fdc8f9aaaf9c6e90d0e2ac895705102c4f8f54800caa6ad9a890193589314136"
+      "sha256": "0b4fb84f4844cee116e7b7095c0b98ce23760b89ab4ae74d33d4bcb62890edaf"
     },
     {
       "@id": "data/derived/repo_automation/action_pin_resolution.csv",
       "@type": "File",
-      "contentSize": 24544,
+      "contentSize": 24529,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "action_pin_resolution",
-      "sha256": "6d3744fec7d550d53d68dea98d5b26b3f6a6f0109020e1edcb9c2e128d685505"
+      "sha256": "571ada636213fae3a93b31c4efb9033c7cb2bad2dd6b8153817b8136bb60f3de"
     },
     {
       "@id": "data/derived/sbom/sbom_summary.jsonl",
