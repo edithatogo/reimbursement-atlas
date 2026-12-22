@@ -353,7 +353,7 @@
       "name": "release_readiness_gates",
       "parquet_path": "release_readiness_gates/release_readiness_gates.parquet",
       "rows": 45,
-      "sha256": "d561be3fad2925dca3662a21a891222ba7e02e881ee51cb2b34c74ee66c0997a"
+      "sha256": "35910dc4c684aff50ab43f0b28a313317916b0f4948bc20b0ff9576cc010c08e"
     },
     {
       "csv_path": "source_download_plans/source_download_plans.csv",
@@ -489,7 +489,7 @@
       "name": "data_dictionary",
       "parquet_path": "data_dictionary/data_dictionary.parquet",
       "rows": 276,
-      "sha256": "c3e0835f6e8ecf6fe0e39554c01000a8a7e6f555396f95c6b85f0a740819d832"
+      "sha256": "246ca82dfa0ae98c9d48b162f3121248970d094602f1e04c9040073ab9c1e72e"
     }
   ]
 }

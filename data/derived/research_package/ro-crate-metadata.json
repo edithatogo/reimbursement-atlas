@@ -2079,7 +2079,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "release_gates",
-      "sha256": "d561be3fad2925dca3662a21a891222ba7e02e881ee51cb2b34c74ee66c0997a"
+      "sha256": "35910dc4c684aff50ab43f0b28a313317916b0f4948bc20b0ff9576cc010c08e"
     },
     {
       "@id": "data/derived/release_readiness/release_gates.csv",
@@ -2088,7 +2088,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "release_gates",
-      "sha256": "f83f357f0d185c2f15b82879cee1d26930363af52a91799290ab7117227bae30"
+      "sha256": "9723797877fd1b9af55336b50b7fb97feb32cc6fdf8e5575f7fe9538b4058975"
     },
     {
       "@id": "data/derived/v13_validation_run.json",
@@ -2367,7 +2367,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "data_dictionary",
-      "sha256": "c3e0835f6e8ecf6fe0e39554c01000a8a7e6f555396f95c6b85f0a740819d832"
+      "sha256": "246ca82dfa0ae98c9d48b162f3121248970d094602f1e04c9040073ab9c1e72e"
     },
     {
       "@id": "data/derived/data_dictionary/data_dictionary.csv",
@@ -2376,7 +2376,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "data_dictionary",
-      "sha256": "85ce9fce63ec01917724dd0019b3e26c8fd87f0b7aa0054756c110fb33b450bd"
+      "sha256": "7207a63336931f0714e21fa5c43e4fd7474dd0ba08333117838435b5904dbd81"
     },
     {
       "@id": "data/derived/data_dictionary/summary.json",
@@ -2385,7 +2385,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "json",
       "name": "summary",
-      "sha256": "4703df686d12a615519269c80e9afa84e443537eebc8608f90fa2b8fe36deb3b"
+      "sha256": "2cb44a121e807b5f48502491319bc2e21fca9fbcb716ec5482c30b251efdd27a"
     },
     {
       "@id": "infra/huggingface/DATASET_CARD.md",
