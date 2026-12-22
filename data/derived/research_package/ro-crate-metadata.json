@@ -2075,20 +2075,20 @@
     {
       "@id": "data/derived/release_readiness/release_gates.jsonl",
       "@type": "File",
-      "contentSize": 10704,
+      "contentSize": 10701,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "release_gates",
-      "sha256": "35910dc4c684aff50ab43f0b28a313317916b0f4948bc20b0ff9576cc010c08e"
+      "sha256": "01946fed0169aa321970149b6cabac70b4e112321befcddd90e02d71e7d267d7"
     },
     {
       "@id": "data/derived/release_readiness/release_gates.csv",
       "@type": "File",
-      "contentSize": 6677,
+      "contentSize": 6674,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "release_gates",
-      "sha256": "9723797877fd1b9af55336b50b7fb97feb32cc6fdf8e5575f7fe9538b4058975"
+      "sha256": "86effcf0bc21fb7c2c6764374968294368e467c5b349b19a940a1b2146f41f8f"
     },
     {
       "@id": "data/derived/v13_validation_run.json",
@@ -2219,20 +2219,20 @@
     {
       "@id": "data/derived/final_handoff/final_handoff_tasks.jsonl",
       "@type": "File",
-      "contentSize": 11819,
+      "contentSize": 11827,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "final_handoff_tasks",
-      "sha256": "896ff2bedea584300c37f8672e881c71c775f100e585bc380fae7567495a8579"
+      "sha256": "189782d86ff30240446176da1cbd1b9dc6438bdbd276330f36c36653d80370d1"
     },
     {
       "@id": "data/derived/final_handoff/final_handoff_tasks.csv",
       "@type": "File",
-      "contentSize": 8764,
+      "contentSize": 8772,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "final_handoff_tasks",
-      "sha256": "a0838e34a2eea911b601cee27d1528e9b245513d4a76bc47134563db8c6f8892"
+      "sha256": "0a15d7a6429410c989746f24cac4ca57d03837b935b6e10af6fa82a7ea239b7e"
     },
     {
       "@id": "data/derived/protocols/protocol_status.jsonl",
@@ -2340,7 +2340,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "source_drift_report",
-      "sha256": "8ba90cd954d0930ff7a02ffc1b6c5f404c14dcfbd84a48a927b1463842f69c25"
+      "sha256": "71114bd6636467c3ccbe2bb505db9d97bfdb4ca7e9bd381826f0f5faa6eacb5f"
     },
     {
       "@id": "data/derived/source_drift/source_drift_report.csv",
@@ -2349,7 +2349,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "source_drift_report",
-      "sha256": "224470b418d8e86a4f0e8b4337efc9ecca9b066c44d135f96333949983bc56b3"
+      "sha256": "c52632479813de5d567e890e3ad66aa174cc8e47d76a2ffbf21ccbf2711a612b"
     },
     {
       "@id": "data/derived/source_drift/summary.json",
