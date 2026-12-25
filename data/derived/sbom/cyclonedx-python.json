@@ -2204,55 +2204,6 @@
       "version": "1.45.3"
     },
     {
-      "bom-ref": "pkg:pypi/orjson@3.13.0",
-      "hashes": [
-        {
-          "alg": "SHA256",
-          "content": "5ef4d4157392a0439b74f7e49e5636b4ea43d9616bd0884effc0195fffcaa2d5"
-        },
-        {
-          "alg": "SHA256",
-          "content": "84d87e322e1674408f85adea63f11aa19201eba082755aec20ebc217f493bbd2"
-        },
-        {
-          "alg": "SHA256",
-          "content": "8c2ac5c09b017c484df1b4c68b2cf250b4e8ba08204cb58e7cd6cbbc71a9c902"
-        },
-        {
-          "alg": "SHA256",
-          "content": "51d11525bc3ca736fa97ce4e4c7da9999cc00bf261522bede43b4e7531bd7965"
-        },
-        {
-          "alg": "SHA256",
-          "content": "ac81530647c3423107cf61c3481e91f57134e9ddfb6ef83f5150ccbdcbc3a3ee"
-        },
-        {
-          "alg": "SHA256",
-          "content": "0526a3456db67b264c6d661b5f090077f326b6cd074d0ef53a72763595dec5d7"
-        },
-        {
-          "alg": "SHA256",
-          "content": "dd61e64802d51d1e4f16531c64536354fc3bc67932dc0cff254044f72bf0f187"
-        },
-        {
-          "alg": "SHA256",
-          "content": "c5e3ccaac3106e8fa6e2f2f6962449d7c757d7b067e41b395a19d6f0d6cec892"
-        },
-        {
-          "alg": "SHA256",
-          "content": "7804dd1d6161da0e53b284c2aebf20f23e78eaac617300803e1467d1828d987f"
-        },
-        {
-          "alg": "SHA256",
-          "content": "f5c05a8fee59309f537590a1ff12d3c1009c485e96a50a9ac60dd085c09d0fc0"
-        }
-      ],
-      "name": "orjson",
-      "purl": "pkg:pypi/orjson@3.13.0",
-      "type": "library",
-      "version": "3.13.0"
-    },
-    {
       "bom-ref": "pkg:pypi/packageurl-python@0.17.6",
       "hashes": [
         {
