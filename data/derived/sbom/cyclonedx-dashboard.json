@@ -4322,7 +4322,7 @@
       "version": "3.2.1"
     },
     {
-      "bom-ref": "pkg:npm/css-what@7.0.0",
+      "bom-ref": "pkg:npm/css-what@8.1.0",
       "licenses": [
         {
           "license": {
@@ -4334,12 +4334,12 @@
       "properties": [
         {
           "name": "npm:integrity",
-          "value": "sha512-wD5oz5xibMOPHzy13CyGmogB3phdvcDaB5t0W/Nr5Z2O/agcB8YwOz6e2Lsp10pNDzBoDO9nVa3RGs/2BttpHQ=="
+          "value": "sha512-P7VMq265N8+Qgb8o6dPpyGgq4oPa8kLaLKOadQva5Tk+JwPALXRh9TIqN3U4moxXJIUFrMFbgqg9D54FuWpGgQ=="
         }
       ],
-      "purl": "pkg:npm/css-what@7.0.0",
+      "purl": "pkg:npm/css-what@8.1.0",
       "type": "library",
-      "version": "7.0.0"
+      "version": "8.1.0"
     },
     {
       "bom-ref": "pkg:npm/csso@5.0.5",
