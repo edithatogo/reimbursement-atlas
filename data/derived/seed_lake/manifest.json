@@ -264,8 +264,8 @@
       "jsonl_path": "repo_workflow_uses/repo_workflow_uses.jsonl",
       "name": "repo_workflow_uses",
       "parquet_path": "repo_workflow_uses/repo_workflow_uses.parquet",
-      "rows": 122,
-      "sha256": "a0fac6cfebc23f68630701dd6abfad2c52359361212686430327529946db25dd"
+      "rows": 119,
+      "sha256": "62fe5fc24884d7a994b1ee11a623e0a0f834076523a1c5c34225d968a4d7fb23"
     },
     {
       "csv_path": "repo_workflow_policy/repo_workflow_policy.csv",
@@ -273,7 +273,7 @@
       "name": "repo_workflow_policy",
       "parquet_path": "repo_workflow_policy/repo_workflow_policy.parquet",
       "rows": 108,
-      "sha256": "dcb38b3369569fd87fb65dec76f3a6363c5ce2800123b9cfa0b34b755e27dffa"
+      "sha256": "194f8d82c1ccabcf08766b85e7b4f3fdcbde6a2aed51c2ffe926882b1fc99135"
     },
     {
       "csv_path": "repo_automation_controls/repo_automation_controls.csv",
@@ -297,7 +297,7 @@
       "name": "repo_action_pin_resolution",
       "parquet_path": "repo_action_pin_resolution/repo_action_pin_resolution.parquet",
       "rows": 119,
-      "sha256": "fdc8f9aaaf9c6e90d0e2ac895705102c4f8f54800caa6ad9a890193589314136"
+      "sha256": "0b4fb84f4844cee116e7b7095c0b98ce23760b89ab4ae74d33d4bcb62890edaf"
     },
     {
       "csv_path": "sbom_summary/sbom_summary.csv",
@@ -305,7 +305,7 @@
       "name": "sbom_summary",
       "parquet_path": "sbom_summary/sbom_summary.parquet",
       "rows": 2,
-      "sha256": "3935fe6f17a11893c8be268d532544028b2d8243317510e74c2f845dda426d28"
+      "sha256": "f4c1be7a1e68426151e26c2cceed26f4b63b3d3e60b98ebc41e9f45aacfb5ccd"
     },
     {
       "csv_path": "local_quality_gates/local_quality_gates.csv",
@@ -353,7 +353,7 @@
       "name": "release_readiness_gates",
       "parquet_path": "release_readiness_gates/release_readiness_gates.parquet",
       "rows": 45,
-      "sha256": "7eefca3381293485395713cffbe962ab4e564a70a13853afb290878d933834e5"
+      "sha256": "01946fed0169aa321970149b6cabac70b4e112321befcddd90e02d71e7d267d7"
     },
     {
       "csv_path": "source_download_plans/source_download_plans.csv",
@@ -417,7 +417,7 @@
       "name": "medallion_artifacts",
       "parquet_path": "medallion_artifacts/medallion_artifacts.parquet",
       "rows": 22,
-      "sha256": "42412afb8699ff0d4a426ff1b0e33a9879f4f29661676ecd3a937253e8766816"
+      "sha256": "918eed2111d48e86136dfb06511b4b2e3be1d2cda29026f622d58fd1a0915fc7"
     },
     {
       "csv_path": "medallion_promotion_decisions/medallion_promotion_decisions.csv",
@@ -489,7 +489,7 @@
       "name": "data_dictionary",
       "parquet_path": "data_dictionary/data_dictionary.parquet",
       "rows": 276,
-      "sha256": "c3e0835f6e8ecf6fe0e39554c01000a8a7e6f555396f95c6b85f0a740819d832"
+      "sha256": "246ca82dfa0ae98c9d48b162f3121248970d094602f1e04c9040073ab9c1e72e"
     }
   ]
 }
