@@ -7,3 +7,4 @@ dependencies = ["howfairis==0.14.2"]
 
 [tool.uv]
 package = false
+override-dependencies = ["docutils>=0.23.1"]
