@@ -1,0 +1,11 @@
+{
+  "track_id": "casemix_intake_code_20261129",
+  "status": "in_progress",
+  "type": "feature",
+  "created_at": "2026-11-29",
+  "updated_at": "2026-11-29",
+  "github_issues": [
+    880
+  ],
+  "description": "Generic metadata intake software with synthetic regression fixtures."
+}

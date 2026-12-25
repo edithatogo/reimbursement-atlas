@@ -1,4 +1,5 @@
-.venv/
+.venv
+.pixi
 __pycache__/
 .pytest_cache/
 .ruff_cache/
@@ -16,7 +17,7 @@ data/public/
 lancedb/
 *.duckdb
 *.parquet
-apps/dashboard/node_modules/
+apps/dashboard/node_modules
 apps/dashboard/dist/
 apps/playwright-report/
 apps/test-results/

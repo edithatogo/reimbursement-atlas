@@ -1,0 +1,20 @@
+{
+  "schema_version": "github-pages-runtime-approval-v1",
+  "decision": "approved",
+  "reviewer": "repository-owner",
+  "reviewed_at": "2026-12-04",
+  "destination": "https://edithatogo.github.io/reimbursement-atlas/",
+  "reviewed_commit": "ee4df84b2a4ea12ae80093a7e8561bcfb09fb88f",
+  "files": [
+    {
+      "path": "data/seed/runtime_targets.csv",
+      "sha256": "6fb97e326962dfce687ff8379f0dab0dfa3dcbbdb6c1896be1dac4cfc10931e4"
+    },
+    {
+      "path": "data/seed/runtime_targets.jsonl",
+      "sha256": "1087ac7847ef069a0ac93065ded089028b149e25a4aa0bed95f31d148e904c08"
+    }
+  ],
+  "evidence": "The repository owner explicitly approved these two exact runtime metadata files for the existing GitHub Pages site and approved dashboard deployment on 2026-12-04.",
+  "restrictions": "This is a site-specific decision for these exact checksums. It does not approve publication to Hugging Face, Zenodo or another destination, raw source files, unrelated data, or changed checksums."
+}

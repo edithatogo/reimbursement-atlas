@@ -1,5 +1,15 @@
 # Review Decisions
 
+## GitHub Pages runtime metadata (2026-12-04)
+
+The repository owner approved the two exact Python runtime-target files for the
+existing GitHub Pages site and approved deployment of that dashboard. The
+checksum-bound site-specific record is
+`data/licence_review/pages_runtime_approval_20261204.json`. The dashboard CSV
+is byte-identical to the approved seed CSV. This approval does not extend to
+other destinations, raw source files or future changed checksums; the general
+licence ledger retains its blocked decisions for those broader uses.
+
 ## Current standing delegation (2026-08-30)
 
 The owner-approved `data/licence_review/standing_scope.json` and

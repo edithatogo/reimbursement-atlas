@@ -3,10 +3,32 @@
 from __future__ import annotations
 
 import tomllib
+from shlex import split
 
 import yaml
 
 from reimburse_atlas.registry import project_root
+
+
+def test_python_runtime_sync_uses_the_locked_prerelease_policy() -> None:
+    """A locked CI sync cannot change the resolver policy recorded in uv.lock."""
+    root = project_root()
+    workflow = yaml.safe_load((root / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
+    steps = workflow["jobs"]["python315-runtime"]["steps"]
+    commands = [split(step["run"]) for step in steps if step.get("name") == "Sync dependencies"]
+    assert len(commands) == 1
+    command = commands[0]
+    assert command[:2] == ["uv", "sync"]
+    assert "--locked" in command
+    config = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
+    lock = tomllib.loads((root / "uv.lock").read_text(encoding="utf-8"))
+    policy = config.get("tool", {}).get("uv", {}).get("prerelease", "if-necessary")
+    for index, argument in enumerate(command):
+        if argument.startswith("--prerelease="):
+            policy = argument.partition("=")[2]
+        elif argument == "--prerelease":
+            policy = command[index + 1]
+    assert policy == lock.get("options", {}).get("prerelease", "if-necessary")
 
 
 def test_ruff_pins_match_between_uv_and_pixi() -> None:
