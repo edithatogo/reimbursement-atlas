@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import test from "node:test";
 import Papa from "papaparse";
+import { optimize } from "svgo";
 import { parseFrontmatter } from "@astrojs/internal-helpers/frontmatter";
 import yaml, { load } from "../../vendor/js-yaml-compat/index.mjs";
 
@@ -16,8 +17,8 @@ const lock = JSON.parse(
 
 test("compatible pins and the YAML alias remain synchronized in the lockfile", () => {
   for (const [name, version] of Object.entries({
-    astro: "7.4.13",
-    "@cosmograph/react": "2.6.0",
+    astro: "7.5.1",
+    "@cosmograph/react": "2.6.1",
     papaparse: "5.7.1",
     typescript: "6.0.3",
   })) {
@@ -26,13 +27,13 @@ test("compatible pins and the YAML alias remain synchronized in the lockfile", (
     assert.equal(lock.packages[`node_modules/${name}`].version, version);
   }
   const wrapper = loadCommonJs("../../vendor/js-yaml-compat/package.json");
-  assert.equal(manifest.dependencies["js-yaml-orig"], "npm:js-yaml@5.4.1");
+  assert.equal(manifest.dependencies["js-yaml-orig"], "npm:js-yaml@5.6.0");
   assert.equal(
     wrapper.dependencies["js-yaml-orig"],
     manifest.dependencies["js-yaml-orig"],
   );
-  assert.equal(lock.packages["node_modules/js-yaml-orig"].version, "5.4.1");
-  assert.equal(wrapper.version, "5.4.1-compat.0");
+  assert.equal(lock.packages["node_modules/js-yaml-orig"].version, "5.6.0");
+  assert.equal(wrapper.version, "5.6.0-compat.0");
   // Astro 7.4 uses `yaml`; fail if a future dependency reintroduces js-yaml
   // without an explicit compatibility review.
   assert.equal(lock.packages["node_modules/js-yaml"], undefined);
@@ -94,4 +95,18 @@ test("PapaParse preserves dashboard CSV headers, quoted content and string ident
     assert.deepEqual(parsed.errors, []);
     assert.ok(parsed.data.length > 0);
   }
+});
+
+test("SVGO and css-select retain ordinary stylesheet semantics with the patched ESM parser", () => {
+  const source = '<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"><style>.accent{fill:#ff0000}g > rect[data-level="2"]:not(.muted){stroke:#0000ff}</style><g><rect class="accent" data-level="2" width="10" height="10"/></g></svg>';
+  const result = optimize(source, {
+    plugins: [
+      { name: "inlineStyles", params: { onlyMatchedOnce: false } },
+      "convertStyleToAttrs",
+    ],
+  });
+  assert.match(result.data, /fill="#ff0000"/);
+  assert.match(result.data, /stroke="#0000ff"/);
+  assert.doesNotMatch(result.data, /<style/);
+  assert.equal(lock.packages["node_modules/css-what"].version, "8.1.0");
 });
