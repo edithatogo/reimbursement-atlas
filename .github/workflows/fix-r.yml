@@ -1,0 +1,35 @@
+name: Fix R
+on:
+  push: {branches: [fix/actions-main]}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with: {fetch-depth: 0}
+      - name: Dedupe and diagnose PR checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set +e
+          exec >> "$GITHUB_STEP_SUMMARY" 2>&1
+          echo '```'
+          python3 - <<'PY'
+          import pathlib, re
+          p=pathlib.Path('tests/unit/test_dependency_automation_contract.py'); t=p.read_text()
+          t=re.sub(r'(import json\n)+','import json\n',t); p.write_text(t); print(t[:400])
+          PY
+          grep -Rn '3\.15\.2' --exclude-dir=.git --exclude='*.lock' . | head -40
+          grep -Rn 'ubuntu-26' .github/workflows/ | grep -v fix-r
+          echo ---pr-check-failures---
+          gh api "repos/$GITHUB_REPOSITORY/commits/$(git rev-parse HEAD~1)/check-runs?per_page=100" --jq '.check_runs[] | select(.conclusion=="failure") | .name' 2>&1 | head -40
+          git diff --stat
+          echo '```'
+          git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A ':!.github/workflows'
+          git diff --cached --quiet || { git commit -m 'test(ci): dedupe json import'; git push; }
+          true
