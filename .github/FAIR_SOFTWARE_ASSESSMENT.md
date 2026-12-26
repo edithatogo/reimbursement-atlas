@@ -12,7 +12,7 @@ This repository is a candidate for the optional [research-software FAIR profile]
 | ARDC checklist | Complete evidence-backed [ARDC review](https://github.com/ardc-fair-checklist/ardc-fair-checklist.github.io) | Pending |
 | Reproducibility | Independent fixtures, environment, commands and exact receipts | Pending |
 
-The `fair-software.yml` workflow measures five public repository signals. It runs `howfairis` 0.14.2 and its locked dependencies in an isolated Python 3.15.2 environment, is read-only, and remains **advisory** because imperfect scores must not block release. A completed workflow run is a measurement, not an evidence audit. The earlier pinned upstream action used an older Python container and installed the same tool without a dependency lock.
+The `fair-software.yml` workflow measures five public repository signals. It runs `howfairis` 0.14.2 and its locked dependencies in an isolated Python 3.15.3 environment, is read-only, and remains **advisory** because imperfect scores must not block release. A completed workflow run is a measurement, not an evidence audit. The earlier pinned upstream action used an older Python container and installed the same tool without a dependency lock.
 
 The action receives the public repository URL without a commit ref. Its signals describe the repository metadata observed when the job runs; a PR-triggered run does not establish that the PR head was assessed. Record the workflow head and run URL separately from the assessed metadata revision. If the retained log does not identify that revision, record it as unknown; do not substitute the PR head or current main.
 
