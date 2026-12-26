@@ -2,7 +2,7 @@
 name = "reimbursement-atlas-fair-assessment"
 version = "0.1.0"
 description = "Isolated dependencies for the advisory FAIR software assessment"
-requires-python = ">=3.15.3,<3.16"
+requires-python = ">=3.15.2,<3.16"
 dependencies = ["howfairis==0.14.2"]
 
 [tool.uv]
