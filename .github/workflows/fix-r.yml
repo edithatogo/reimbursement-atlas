@@ -1,0 +1,25 @@
+name: Fix R
+on:
+  push: {branches: [fix/main-diag]}
+permissions:
+  contents: write
+  actions: read
+jobs:
+  fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with: {fetch-depth: 0}
+      - name: Fetch failed main logs
+        run: |
+          set +e
+          exec >> "$GITHUB_STEP_SUMMARY" 2>&1
+          echo '```'
+          git log --oneline -5 origin/main
+          gh run list --branch main --limit 30 --json databaseId,workflowName,conclusion,headSha --jq '.[]|select(.conclusion=="failure")|[.databaseId,.workflowName,.headSha[0:7]]|@tsv'
+          for id in $(gh run list --branch main --limit 30 --json databaseId,conclusion,workflowName --jq '.[]|select(.conclusion=="failure")|.databaseId' | head -6); do echo ==RUN $id; gh run view $id --log-failed 2>&1 | grep -iE 'error|fail|assert|exception|not found|exit code' | tail -40; done
+          echo '```'
+          true
