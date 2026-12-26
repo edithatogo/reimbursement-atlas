@@ -1,24 +1,14 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended",
-    ":semanticCommits",
-    ":dependencyDashboard"
-  ],
-  "labels": [
-    "type:ci"
-  ],
+  "extends": ["config:recommended", ":semanticCommits", ":dependencyDashboard"],
+  "labels": ["type:ci"],
   "packageRules": [
     {
-      "matchManagers": [
-        "github-actions"
-      ],
+      "matchManagers": ["github-actions"],
       "groupName": "github actions"
     },
     {
-      "matchFileNames": [
-        "apps/dashboard/package.json"
-      ],
+      "matchFileNames": ["apps/dashboard/package.json"],
       "groupName": "dashboard dependencies"
     },
     {
@@ -36,9 +26,7 @@
     },
     {
       "description": "Defer TypeScript 7 until @astrojs/check supports it",
-      "matchPackageNames": [
-        "typescript"
-      ],
+      "matchPackageNames": ["typescript"],
       "allowedVersions": "<7"
     }
   ]
