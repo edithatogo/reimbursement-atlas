@@ -1225,7 +1225,7 @@
       }
     },
     {
-      "bytes": 36899,
+      "bytes": 38268,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "format": "jsonl",
       "hash": "194f8d82c1ccabcf08766b85e7b4f3fdcbde6a2aed51c2ffe926882b1fc99135",
@@ -1235,7 +1235,7 @@
       "schema": {}
     },
     {
-      "bytes": 25728,
+      "bytes": 26681,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "format": "csv",
       "hash": "76c96437072cec9be67636ac881a6bfa20c99906d7a48e0fb1d2c5dbfd628587",
