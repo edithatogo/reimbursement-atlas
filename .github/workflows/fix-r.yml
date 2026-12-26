@@ -10,35 +10,23 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with: {fetch-depth: 0}
-      - name: Apply deterministic fixes
+      - name: Apply fixes
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
-          git log --oneline -8
-          sed -i 's/ubuntu-26.04/ubuntu-24.04/g' .github/workflows/*.yml; grep -Rn 'ubuntu-26' .github/workflows/
-          echo ---python---; grep -Rn '3\.15\.2' scripts tests pyproject.toml pixi.toml .github/workflows .github/fair-assessment .github/branch-protection.example.yml 2>/dev/null | head -40
-          grep -Rl '3\.15\.2' scripts tests pyproject.toml pixi.toml .github/workflows .github/fair-assessment .github/branch-protection.example.yml 2>/dev/null | grep -v uv.lock | xargs -r sed -i 's/3\.15\.2/3.15.3/g'
-          echo ---dependabot---; ls .github/ | grep -i depend; ls | grep -iE 'renovate|depend'; grep -RIn 'typescript' renovate.json* .github/renovate* 2>/dev/null | head -20; git show --stat --oneline HEAD~1 2>/dev/null | head; git log --oneline --all --grep=dependabot -5; grep -Rn 'dependabot' tests/ scripts/ | head -30
-          echo ---codeql---; grep -Rn 'upload-sarif' .github/workflows/ tests/ docs/ 2>/dev/null | head -30
-          python3 - <<'PY'
-          import re, pathlib
-          wf=pathlib.Path('.github/workflows/workflow-security.yml').read_text()
-          m=re.search(r'upload-sarif@([0-9a-f]{40})\s*#\s*(\S+)',wf)
-          print('workflow pin',m.groups() if m else None)
-          if m:
-              for p in pathlib.Path('.').rglob('*'):
-                  if p.is_file() and '.git' not in p.parts and p.suffix in ('.py','.json','.yml','.yaml','.md','.toml') and 'workflows' not in p.parts:
-                      t=p.read_text(errors='ignore')
-                      n=re.sub(r'upload-sarif@[0-9a-f]{40}(\s*#\s*)\S+',f'upload-sarif@{m.group(1)}\\g<1>{m.group(2)}',t)
-                      if n!=t: p.write_text(n); print('updated',p)
-          PY
-          echo ---npm---; grep -Rn -B6 -A2 'npm ci' .github/workflows/ | head -80; grep -A5 '"engines"' apps/dashboard/package.json; head -12 apps/dashboard/package-lock.json; node --version; npm --version
-          (cd apps/dashboard && timeout 240 npm ci --ignore-scripts > /tmp/npm.log 2>&1; echo npm-ci-exit:$?; tail -30 /tmp/npm.log)
-          git checkout -- apps/dashboard/package-lock.json apps/dashboard/package.json 2>/dev/null
-          echo ---diff---; git status --short; git diff --stat; git diff | head -250
+          git checkout origin/main -- pyproject.toml scripts/check_public_docs.py .github/fair-assessment/pyproject.toml 2>/dev/null; git checkout HEAD -- .github/workflows/fix-r.yml
+          for f in .github/workflows/*.yml; do [ "$f" = .github/workflows/fix-r.yml ] || sed -i -e 's/ubuntu-26.04/ubuntu-24.04/g' -e 's/3\.15\.2/3.15.3/g' -e 's/(3, 15, 2)/(3, 15, 3)/g' "$f"; done
+          echo ---workflow-diff-apply-manually---; git diff -- .github/workflows/ ':!.github/workflows/fix-r.yml'
+          git checkout HEAD -- .github/workflows/; git checkout HEAD -- .github/workflows/fix-r.yml 2>/dev/null; ls .github/workflows/fix-r.yml
+          echo ---python3152-all---; grep -Rn '3\.15\.2' --exclude-dir=.git --exclude='*.lock' . | head -60
+          grep -Rl '3\.15\.2' --exclude-dir=.git --exclude='*.lock' --include='*.json' --include='*.yaml' --include='*.yml' --include='*.toml' --include='*.py' data config tests scripts .github 2>/dev/null | grep -v workflows | xargs -r sed -i 's/3\.15\.2/3.15.3/g'
+          echo ---renovate-test---; cat renovate.json; echo ---; cat tests/test_dependency_automation_contract.py
+          echo ---codeql-all---; grep -Rn 'upload-sarif\|codeql' --exclude-dir=.git . | head -50
+          echo ---npm-lock---; cd apps/dashboard && timeout 240 npm install --package-lock-only --ignore-scripts > /tmp/npm.log 2>&1; echo exit:$?; tail -20 /tmp/npm.log; timeout 240 npm ci --ignore-scripts > /tmp/npmci.log 2>&1; echo ci-exit:$?; tail -20 /tmp/npmci.log; cd ../..
+          echo ---diff---; git status --short; git diff --stat
           echo '```'
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add -A ':!.github/workflows/fix-r.yml'
-          git diff --cached --quiet || { git commit -m 'fix(ci): align runner, Python pin and CodeQL evidence'; git push; }
+          git add -A ':!.github/workflows'
+          git diff --cached --quiet || { git commit -m 'fix(ci): align Python runtime target and npm lockfile'; git push; }
           true
