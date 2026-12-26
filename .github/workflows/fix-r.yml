@@ -12,16 +12,15 @@ jobs:
         with: {fetch-depth: 0}
       - uses: astral-sh/setup-uv@v6
         with: {enable-cache: false}
-      - name: Fix contract test and list ubuntu26
+      - name: Reset to main and diagnose
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
           git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git fetch origin main; git merge origin/main --no-edit; echo merge:$?
-          grep -Rln 'ubuntu-26' .github/ renovate.json* .renovaterc* 2>/dev/null; ls renovate* .github/renovate* 2>/dev/null; cat renovate.json 2>/dev/null | head -80
-          grep -Rn 'ubuntu' renovate.json .github/renovate.json 2>/dev/null | head
-          sed -n '1,120p' tests/unit/test_dependency_automation_contract.py
-          ls .github/dependabot.yml 2>&1
+          git fetch origin main; git log --oneline -3 origin/main; git merge origin/main --no-edit; echo merge:$?; git status --short | head
+          grep -Rln 'ubuntu-26' .github/workflows/ | head -40
+          ls renovate.json .github/renovate.json .github/dependabot.yml 2>&1; grep -Rn 'typescript\|ubuntu' renovate.json 2>/dev/null | head -20
+          sed -n '1,80p' tests/unit/test_dependency_automation_contract.py
           echo '```'
           true
