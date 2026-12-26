@@ -15,28 +15,28 @@ jobs:
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
-          git checkout origin/main -- scripts/check_public_docs.py .github/fair-assessment/pyproject.toml
-          grep -Rl 'db488b1dd8b0b8c62b83a1f3f1f5b9d1a2c3d4e5' data apps 2>/dev/null; grep -Rn 'upload-sarif' .github/workflows/workflow-security.yml
-          OLD=$(grep -RhoE 'upload-sarif@[0-9a-f]{40}' data apps/dashboard/public 2>/dev/null | head -1 | cut -d@ -f2); NEW=$(grep -oE 'upload-sarif@[0-9a-f]{40}' .github/workflows/workflow-security.yml | head -1 | cut -d@ -f2); echo old=$OLD new=$NEW
-          grep -Rl "$OLD" data apps 2>/dev/null | xargs -r sed -i "s/$OLD/$NEW/g"
-          sed -i 's/3\.15\.2/3.15.3/g' apps/dashboard/public/data/runtime_targets.csv .python-version.example 2>/dev/null
-          grep -Rn 'dependabot' tests/ | head; grep -Rn 'typescript' apps/dashboard/package.json
           python3 - <<'PY'
-          import json, pathlib
-          p=pathlib.Path('apps/dashboard/package.json'); d=json.loads(p.read_text())
-          for k in ('dependencies','devDependencies'):
-              if 'typescript' in d.get(k,{}): print(k,d[k]['typescript']); d[k]['typescript']='^6.0.3'
-          p.write_text(json.dumps(d,indent=2)+'\n')
-          r=pathlib.Path('renovate.json'); c=json.loads(r.read_text())
-          rule={'description':'Defer TypeScript 7 until @astrojs/check supports it','matchPackageNames':['typescript'],'allowedVersions':'<7'}
-          c.setdefault('packageRules',[])
-          if rule not in c['packageRules']: c['packageRules'].append(rule)
-          r.write_text(json.dumps(c,indent=2)+'\n')
+          import pathlib, re
+          p=pathlib.Path('tests/unit/test_dependency_automation_contract.py'); t=p.read_text()
+          t=t.replace('import tomllib','import json\nimport tomllib')
+          t=re.sub(r'def test_dependabot_defers_typescript7_until_astro_check_supports_it\(\) -> None:.*?(?=\ndef |\Z)', '''def test_renovate_defers_typescript7_until_astro_check_supports_it() -> None:
+              root = Path(__file__).resolve().parents[2]
+              config = json.loads((root / "renovate.json").read_text(encoding="utf-8"))
+              rules = [
+                  rule
+                  for rule in config.get("packageRules", [])
+                  if "typescript" in rule.get("matchPackageNames", [])
+              ]
+              assert rules
+              assert rules[0].get("allowedVersions") == "<7"
+              assert not (root / ".github/dependabot.yml").exists()
+          ''', t, flags=re.S)
+          p.write_text(t); print(t)
           PY
-          cd apps/dashboard && timeout 240 npm install --package-lock-only --ignore-scripts > /tmp/npm.log 2>&1; echo lock-exit:$?; tail -15 /tmp/npm.log; timeout 240 npm ci --ignore-scripts > /tmp/npmci.log 2>&1; echo ci-exit:$?; tail -15 /tmp/npmci.log; cd ../..
-          echo ---diff---; git status --short; git diff --stat
+          cd apps/dashboard && timeout 120 npx --yes prettier --write ../../renovate.json package.json 2>&1 | tail -5; cd ../..
+          git diff --stat; git diff renovate.json | head -60
           echo '```'
           git config user.name 'github-actions[bot]'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A ':!.github/workflows'
-          git diff --cached --quiet || { git commit -m 'fix(ci): defer TypeScript 7 and align CodeQL evidence'; git push; }
+          git diff --cached --quiet || { git commit -m 'test(ci): check Renovate TypeScript deferral'; git push; }
           true
