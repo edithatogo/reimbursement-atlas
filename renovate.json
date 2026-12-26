@@ -12,8 +12,22 @@
       "groupName": "dashboard dependencies"
     },
     {
-      "matchPackageNames": ["ruff", "basedpyright", "pytest", "hypothesis", "polars", "duckdb", "pyarrow", "lancedb"],
+      "matchPackageNames": [
+        "ruff",
+        "basedpyright",
+        "pytest",
+        "hypothesis",
+        "polars",
+        "duckdb",
+        "pyarrow",
+        "lancedb"
+      ],
       "groupName": "python data tooling"
+    },
+    {
+      "description": "Defer TypeScript 7 until @astrojs/check supports it",
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7"
     }
   ]
 }
