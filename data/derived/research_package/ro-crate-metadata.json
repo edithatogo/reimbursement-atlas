@@ -1728,7 +1728,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "workflow_uses",
-      "sha256": "6b29c650b5ca18f5d936291fbee552be226ff262a75af616f5ba328bf3910486"
+      "sha256": "7b2ef34d9181d242317c9db29c66880f2ffd3267b9ca317f96c871600aa48022"
     },
     {
       "@id": "data/derived/repo_automation/workflow_uses.csv",
@@ -1737,7 +1737,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "workflow_uses",
-      "sha256": "e93647db5c6d89047f6c8898d40ba760ffa7878f3d582c599abbde39ec1af881"
+      "sha256": "9e0db0cb036f5da3d42377417a6ca6def5858f92dc24a72b69bfeb1058bfdfce"
     },
     {
       "@id": "data/derived/repo_automation/workflow_policy.jsonl",
