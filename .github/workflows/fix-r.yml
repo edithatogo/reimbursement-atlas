@@ -16,10 +16,10 @@ jobs:
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
           git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git fetch origin main; git log --oneline -5 origin/main; git merge origin/main --no-edit; echo merge:$?
-          grep -Rn 'typescript' dashboard/package.json package.json 2>/dev/null; grep -Rn '3.15' pyproject.toml .python-version uv.lock 2>/dev/null | head -20; ls dashboard 2>/dev/null | head
-          grep -Rln 'ubuntu-26\|typescript.*7' .github/workflows/ dashboard/package.json 2>/dev/null
-          python3 -m py_compile tests/unit/test_dependency_automation_contract.py; echo compile:$?; grep -c '^def test_' tests/unit/test_dependency_automation_contract.py
-          ls .github/workflows/ | head -40
+          git fetch origin main; git merge origin/main --no-edit; echo merge:$?; git diff --stat origin/main
+          git ls-files | grep -E 'package.json$|pyproject.toml$' | head -20
+          grep -Rn 'typescript' $(git ls-files | grep package.json) 2>/dev/null
+          grep -Rn 'run:' .github/workflows/ci.yml | head -40
+          python3 -m pip install -q uv; uv run --locked pytest tests/unit/test_dependency_automation_contract.py -q; echo contract:$?
           echo '```'
           true
