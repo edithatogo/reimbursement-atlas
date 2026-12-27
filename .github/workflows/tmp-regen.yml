@@ -16,6 +16,7 @@ jobs:
         with:
           python-version: '3.13'
       - run: |
+          pip install pydantic
           PYTHONPATH=src python3 scripts/make_repo_automation_matrix.py
           PYTHONPATH=src python3 scripts/sync_dashboard_seed.py
           rm .github/workflows/tmp-regen.yml
