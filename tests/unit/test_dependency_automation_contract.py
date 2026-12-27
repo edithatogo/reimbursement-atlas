@@ -49,11 +49,15 @@ def test_ruff_pins_match_between_uv_and_pixi() -> None:
 
 
 def test_renovate_is_dependency_automation() -> None:
-    assert not (ROOT / ".github/dependabot.yml").exists()
-    config = json.loads((ROOT / "renovate.json").read_text())
-    rules = config.get("packageRules", [])
-    assert any("typescript" in r.get("matchPackageNames", []) and r.get("allowedVersions") == "<7" for r in rules)
-    assert any("ubuntu" in r.get("matchPackageNames", []) and r.get("allowedVersions") == "<26" for r in rules)
+    """Only Renovate updates dependencies and both compatibility holds remain in effect."""
+    root = project_root()
+    assert not (root / ".github/dependabot.yml").exists()
+    config = json.loads((root / "renovate.json").read_text(encoding="utf-8"))
+    for package, limit in (("typescript", "<7"), ("ubuntu", "<26")):
+        assert any(
+            package in rule.get("matchPackageNames", []) and rule.get("allowedVersions") == limit
+            for rule in config["packageRules"]
+        )
 
 
 def test_default_pixi_environment_installs_mutation_runner() -> None:

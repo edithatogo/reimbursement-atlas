@@ -72,6 +72,9 @@ jobs:
       - name: Install dashboard dependencies
         working-directory: apps/dashboard
         run: npm ci
+      - name: Verify dashboard dependency compatibility
+        working-directory: apps/dashboard
+        run: npm run test:dependencies
       - name: Build dashboard
         working-directory: apps/dashboard
         run: npm run build

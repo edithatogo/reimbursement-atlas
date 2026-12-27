@@ -17,9 +17,9 @@ const lock = JSON.parse(
 
 test("compatible pins and the YAML alias remain synchronized in the lockfile", () => {
   for (const [name, version] of Object.entries({
-    astro: "7.5.1",
+    astro: "7.5.3",
     "@cosmograph/react": "2.6.1",
-    papaparse: "5.7.1",
+    papaparse: "5.7.2",
     typescript: "6.0.3",
   })) {
     assert.equal(manifest.dependencies[name], version);
@@ -27,13 +27,13 @@ test("compatible pins and the YAML alias remain synchronized in the lockfile", (
     assert.equal(lock.packages[`node_modules/${name}`].version, version);
   }
   const wrapper = loadCommonJs("../../vendor/js-yaml-compat/package.json");
-  assert.equal(manifest.dependencies["js-yaml-orig"], "npm:js-yaml@5.6.0");
+  assert.equal(manifest.dependencies["js-yaml-orig"], "npm:js-yaml@5.6.1");
   assert.equal(
     wrapper.dependencies["js-yaml-orig"],
     manifest.dependencies["js-yaml-orig"],
   );
-  assert.equal(lock.packages["node_modules/js-yaml-orig"].version, "5.6.0");
-  assert.equal(wrapper.version, "5.6.0-compat.0");
+  assert.equal(lock.packages["node_modules/js-yaml-orig"].version, "5.6.1");
+  assert.equal(wrapper.version, "5.6.1-compat.0");
   // Astro 7.4 uses `yaml`; fail if a future dependency reintroduces js-yaml
   // without an explicit compatibility review.
   assert.equal(lock.packages["node_modules/js-yaml"], undefined);
@@ -109,4 +109,6 @@ test("SVGO and css-select retain ordinary stylesheet semantics with the patched 
   assert.match(result.data, /stroke="#0000ff"/);
   assert.doesNotMatch(result.data, /<style/);
   assert.equal(lock.packages["node_modules/css-what"].version, "8.1.0");
+  assert.equal(lock.packages["node_modules/css-select"].version, "7.0.0");
+  assert.equal(lock.packages["node_modules/domutils"].version, "4.1.2");
 });

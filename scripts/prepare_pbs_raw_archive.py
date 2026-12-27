@@ -25,7 +25,7 @@ available. This utility does not create the selection or replace the full-corpus
 from __future__ import annotations
 
 # Error strings are stable machine-readable codes, not user-facing exception prose.
-# ruff: file-ignore[raw-string-in-exception]
+# ruff: file-ignore[string-literal-in-exception]
 import argparse
 import base64
 import hashlib
