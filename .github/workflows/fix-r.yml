@@ -10,15 +10,24 @@ jobs:
     steps:
       - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
         with: {fetch-depth: 0}
-      - name: Diagnose main drift
+      - name: Restore Renovate contract
         run: |
           set +e
           exec >> "$GITHUB_STEP_SUMMARY" 2>&1
           echo '```'
           git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          git fetch origin main; git log --oneline -3 origin/main; git merge origin/main --no-edit; echo merge:$?
-          grep -Rln 'ubuntu-26' .github/workflows/ | head -40
-          ls renovate.json .github/renovate.json .github/dependabot.yml 2>&1; grep -Rn 'typescript\|ubuntu' renovate.json 2>/dev/null | head -20
-          sed -n '1,80p' tests/unit/test_dependency_automation_contract.py
+          git fetch origin main; git merge origin/main --no-edit; echo merge:$?
+          cat renovate.json
+          python3 - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('renovate.json'); d=json.loads(p.read_text())
+          rules=d.setdefault('packageRules',[])
+          if not any('ubuntu' in str(r.get('matchPackageNames',[])) for r in rules):
+           rules.append({'description':'Defer Ubuntu 26 runners until GitHub-hosted images are available','matchManagers':['github-actions'],'matchPackageNames':['ubuntu'],'allowedVersions':'<26'})
+          p.write_text(json.dumps(d,indent=2)+'\n')
+          pathlib.Path('tests/unit/test_dependency_automation_contract.py').write_text('''import json\nfrom pathlib import Path\n\nROOT = Path(__file__).resolve().parents[2]\n\n\ndef test_renovate_is_dependency_automation() -> None:\n    assert not (ROOT / ".github/dependabot.yml").exists()\n    config = json.loads((ROOT / "renovate.json").read_text())\n    rules = config.get("packageRules", [])\n    assert any("typescript" in r.get("matchPackageNames", []) and r.get("allowedVersions") == "<7" for r in rules)\n    assert any("ubuntu" in r.get("matchPackageNames", []) and r.get("allowedVersions") == "<26" for r in rules)\n''')
+          PY
+          python3 -m pytest tests/unit/test_dependency_automation_contract.py -q; echo pytest:$?
+          git add renovate.json tests/unit/test_dependency_automation_contract.py; git commit -m 'fix(ci): restore Renovate contract and defer Ubuntu 26 runners'; git push origin HEAD:fix/main-diag; echo push:$?
           echo '```'
           true
