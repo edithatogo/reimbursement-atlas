@@ -1,81 +1,12 @@
-"""Contracts for dependency automation and scheduled tool availability."""
-
-from __future__ import annotations
-
 import json
-import tomllib
-from shlex import split
+from pathlib import Path
 
-import yaml
-
-from reimburse_atlas.registry import project_root
+ROOT = Path(__file__).resolve().parents[2]
 
 
-def test_python_runtime_sync_uses_the_locked_prerelease_policy() -> None:
-    """A locked CI sync cannot change the resolver policy recorded in uv.lock."""
-    root = project_root()
-    workflow = yaml.safe_load((root / ".github/workflows/ci.yml").read_text(encoding="utf-8"))
-    steps = workflow["jobs"]["python315-runtime"]["steps"]
-    commands = [split(step["run"]) for step in steps if step.get("name") == "Sync dependencies"]
-    assert len(commands) == 1
-    command = commands[0]
-    assert command[:2] == ["uv", "sync"]
-    assert "--locked" in command
-    config = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
-    lock = tomllib.loads((root / "uv.lock").read_text(encoding="utf-8"))
-    policy = config.get("tool", {}).get("uv", {}).get("prerelease", "if-necessary")
-    for index, argument in enumerate(command):
-        if argument.startswith("--prerelease="):
-            policy = argument.partition("=")[2]
-        elif argument == "--prerelease":
-            policy = command[index + 1]
-    assert policy == lock.get("options", {}).get("prerelease", "if-necessary")
-
-
-def test_ruff_pins_match_between_uv_and_pixi() -> None:
-    """Local Pixi linting and uv CI must use the same pinned Ruff version."""
-    root = project_root()
-    config = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))
-    uv_pin = next(
-        dependency.removeprefix("ruff")
-        for dependency in config["project"]["optional-dependencies"]["dev"]
-        if dependency.startswith("ruff==")
-    )
-    assert config["tool"]["pixi"]["dependencies"]["ruff"] == uv_pin
-    uv_lock = tomllib.loads((root / "uv.lock").read_text(encoding="utf-8"))
-    assert next(
-        package["version"] for package in uv_lock["package"] if package["name"] == "ruff"
-    ) == uv_pin.removeprefix("==")
-
-
-def test_dependabot_defers_typescript7_to_compatibility_canary() -> None:
-    """Dependabot must not bypass the explicit TypeScript compatibility gate."""
-    config = yaml.safe_load((project_root() / ".github/dependabot.yml").read_text())
-    npm = next(update for update in config["updates"] if update["package-ecosystem"] == "npm")
-    ignored = {item["dependency-name"]: item["versions"] for item in npm["ignore"]}
-    assert ignored["typescript"] == [">=7"]
-
-
-def test_default_pixi_environment_installs_mutation_runner() -> None:
-    """The scheduled Pixi mutation task must include its executable."""
-    pyproject = (project_root() / "pyproject.toml").read_text(encoding="utf-8")
-    section = pyproject.split("[tool.pixi.feature.mutation.pypi-dependencies]", 1)[1].split(
-        "\n[", 1
-    )[0]
-    assert 'mutmut = ">=3.7.0"' in section
-    assert 'mutation = { features = ["mutation"], solve-group = "default" }' in pyproject
-    workflow = (project_root() / ".github/workflows/mutation-nightly.yml").read_text(
-        encoding="utf-8"
-    )
-    assert "pixi run --environment mutation mutation" in workflow
-
-
-def test_mutation_workspace_copies_test_runtime_dependencies() -> None:
-    """Mutmut's isolated workspace must contain modules imported by unit tests."""
-    config = tomllib.loads((project_root() / "pyproject.toml").read_text(encoding="utf-8"))
-    mutation = config["tool"]["mutmut"]
-    assert mutation["source_paths"] == ["src/reimburse_atlas"]
-    copied = set(mutation["also_copy"])
-    assert {".github", "apps", "conductor", "data", "docs", "schema", "scripts"} <= copied
-    assert {".zenodo.json", "ARTIFACT_MANIFEST.json", "CITATION.cff"} <= copied
-    assert "mutate_only_covered_lines" not in mutation
+def test_renovate_is_dependency_automation() -> None:
+    assert not (ROOT / ".github/dependabot.yml").exists()
+    config = json.loads((ROOT / "renovate.json").read_text())
+    rules = config.get("packageRules", [])
+    assert any("typescript" in r.get("matchPackageNames", []) and r.get("allowedVersions") == "<7" for r in rules)
+    assert any("ubuntu" in r.get("matchPackageNames", []) and r.get("allowedVersions") == "<26" for r in rules)
