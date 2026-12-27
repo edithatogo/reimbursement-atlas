@@ -1,4 +1,4 @@
-name: Temporary pin bump and regeneration
+name: Temporary regeneration
 
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
         with:
           fetch-depth: 0
       - uses: prefix-dev/setup-pixi@d1af373bdf6d2a003fc7eb787cdc422fc85ab0aa
-      - name: Bump pin, regenerate and commit
+      - name: Regenerate and commit
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -39,12 +39,11 @@ jobs:
           open('/tmp/regen.sh', 'w').write(text)
           PY
           rm .github/workflows/tmp-pin-regen.yml
-          sed -i 's/b73e91b94aff84d810a83f9268380b9105cce454/f7167d4e9d794a8fe8fe613d955f78f1ae522f4b/' .github/workflows/privacy-secrets.yml
           grep -n f7167d4e9d794a8fe8fe613d955f78f1ae522f4b .github/workflows/privacy-secrets.yml
           bash /tmp/regen.sh
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add -A
           git diff --cached --stat
-          git commit -m 'ci: bump privacy scanner pin for line-exact reviewed findings' -m 'Velma annotation: public repositories only; no weakening. Pin bumped to repository-standards PR #711 merge; deterministic surfaces regenerated; temporary workflow removed itself before generation.'
+          git commit -m 'chore: regenerate deterministic evidence surfaces' -m 'Velma annotation: public repositories only; no weakening. Temporary workflow removed itself before generation.'
           git push origin HEAD:fix/privacy-pin-line-exact
