@@ -145,7 +145,7 @@
       "name": "runtime_targets",
       "parquet_path": "runtime_targets/runtime_targets.parquet",
       "rows": 6,
-      "sha256": "2292ea3ac72221cb12eb1e9936b32c65aeffb558f08fcdf6139a425ca7cb85cb"
+      "sha256": "6afc4769f91e03d15039476b2dedf314891c7f80f09d96773954b441107cfda9"
     },
     {
       "csv_path": "vertical_schedule_items/vertical_schedule_items.csv",
@@ -264,16 +264,16 @@
       "jsonl_path": "repo_workflow_uses/repo_workflow_uses.jsonl",
       "name": "repo_workflow_uses",
       "parquet_path": "repo_workflow_uses/repo_workflow_uses.parquet",
-      "rows": 119,
-      "sha256": "62fe5fc24884d7a994b1ee11a623e0a0f834076523a1c5c34225d968a4d7fb23"
+      "rows": 123,
+      "sha256": "6b29c650b5ca18f5d936291fbee552be226ff262a75af616f5ba328bf3910486"
     },
     {
       "csv_path": "repo_workflow_policy/repo_workflow_policy.csv",
       "jsonl_path": "repo_workflow_policy/repo_workflow_policy.jsonl",
       "name": "repo_workflow_policy",
       "parquet_path": "repo_workflow_policy/repo_workflow_policy.parquet",
-      "rows": 108,
-      "sha256": "194f8d82c1ccabcf08766b85e7b4f3fdcbde6a2aed51c2ffe926882b1fc99135"
+      "rows": 120,
+      "sha256": "acfe2f503d0314a0ffd59e095694fe3deab0603662c769e346bfe2cbd29e2a33"
     },
     {
       "csv_path": "repo_automation_controls/repo_automation_controls.csv",
@@ -281,7 +281,7 @@
       "name": "repo_automation_controls",
       "parquet_path": "repo_automation_controls/repo_automation_controls.parquet",
       "rows": 20,
-      "sha256": "8bf6b04e4583be06a71cfc8a5d9f4997ac025156d48dba975d8c739f108ca91e"
+      "sha256": "3161e22a1ac3ab9295d581e724fe5eeaf3bd91e051a887cdcb97284c1bb3d2dd"
     },
     {
       "csv_path": "repo_action_sha_pin_plan/repo_action_sha_pin_plan.csv",
@@ -296,8 +296,8 @@
       "jsonl_path": "repo_action_pin_resolution/repo_action_pin_resolution.jsonl",
       "name": "repo_action_pin_resolution",
       "parquet_path": "repo_action_pin_resolution/repo_action_pin_resolution.parquet",
-      "rows": 119,
-      "sha256": "0b4fb84f4844cee116e7b7095c0b98ce23760b89ab4ae74d33d4bcb62890edaf"
+      "rows": 121,
+      "sha256": "b63219ff12bffc0d6669336be4edff65f51b94694ff4cb800331a6cc9797ae71"
     },
     {
       "csv_path": "sbom_summary/sbom_summary.csv",
@@ -305,7 +305,7 @@
       "name": "sbom_summary",
       "parquet_path": "sbom_summary/sbom_summary.parquet",
       "rows": 2,
-      "sha256": "f4c1be7a1e68426151e26c2cceed26f4b63b3d3e60b98ebc41e9f45aacfb5ccd"
+      "sha256": "9b751d6d3365ca8da2f0faf5fc6f3cbb06683e049a1c89d30dfd09a9e7a69976"
     },
     {
       "csv_path": "local_quality_gates/local_quality_gates.csv",
@@ -353,7 +353,7 @@
       "name": "release_readiness_gates",
       "parquet_path": "release_readiness_gates/release_readiness_gates.parquet",
       "rows": 45,
-      "sha256": "01946fed0169aa321970149b6cabac70b4e112321befcddd90e02d71e7d267d7"
+      "sha256": "c4a8bbda6ff638902daef67fbeb9372ee15e54ffcbc1e1de5d45bc8f4fe13ae8"
     },
     {
       "csv_path": "source_download_plans/source_download_plans.csv",
@@ -417,7 +417,7 @@
       "name": "medallion_artifacts",
       "parquet_path": "medallion_artifacts/medallion_artifacts.parquet",
       "rows": 22,
-      "sha256": "918eed2111d48e86136dfb06511b4b2e3be1d2cda29026f622d58fd1a0915fc7"
+      "sha256": "6a3524a59f381c0bfb581ede3c775adb532977c968a54afdda0ad342150f5ed0"
     },
     {
       "csv_path": "medallion_promotion_decisions/medallion_promotion_decisions.csv",
@@ -489,7 +489,7 @@
       "name": "data_dictionary",
       "parquet_path": "data_dictionary/data_dictionary.parquet",
       "rows": 276,
-      "sha256": "246ca82dfa0ae98c9d48b162f3121248970d094602f1e04c9040073ab9c1e72e"
+      "sha256": "66c19589b457204e89b2a8161da9291e3ad08d20286be90400674f5197bc838b"
     }
   ]
 }

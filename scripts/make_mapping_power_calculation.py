@@ -1,7 +1,7 @@
 """Generate an auditable sample-size calculation for mapping calibration."""
 
 # The report contains intentionally readable assumptions and formula descriptions.
-# ruff:file-ignore[line-too-long, raw-string-in-exception, raise-vanilla-args]
+# ruff:file-ignore[line-too-long, string-literal-in-exception, raise-exception-with-message]
 
 from __future__ import annotations
 

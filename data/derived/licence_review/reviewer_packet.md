@@ -25,8 +25,8 @@ they do not change generated queue rows or authorize publication.
 
 ### Blocked rows requiring re-review
 
-- `data/seed/runtime_targets.csv` — `7f7a38ec351377b2ff068f0212089e6a1c85ac5545b3f8b589cde10469686053`
-- `data/seed/runtime_targets.jsonl` — `2292ea3ac72221cb12eb1e9936b32c65aeffb558f08fcdf6139a425ca7cb85cb`
+- `data/seed/runtime_targets.csv` — `c67c4ab8fc31a009a60952c2693460f7969ff8307409b4fb1b2923a099c6dfde`
+- `data/seed/runtime_targets.jsonl` — `6afc4769f91e03d15039476b2dedf314891c7f80f09d96773954b441107cfda9`
 
 ## Required decision fields
 

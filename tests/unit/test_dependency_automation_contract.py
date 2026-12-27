@@ -48,12 +48,16 @@ def test_ruff_pins_match_between_uv_and_pixi() -> None:
     ) == uv_pin.removeprefix("==")
 
 
-def test_dependabot_defers_typescript7_to_compatibility_canary() -> None:
-    """Dependabot must not bypass the explicit TypeScript compatibility gate."""
-    config = yaml.safe_load((project_root() / ".github/dependabot.yml").read_text())
-    npm = next(update for update in config["updates"] if update["package-ecosystem"] == "npm")
-    ignored = {item["dependency-name"]: item["versions"] for item in npm["ignore"]}
-    assert ignored["typescript"] == [">=7"]
+def test_renovate_is_dependency_automation() -> None:
+    """Only Renovate updates dependencies and both compatibility holds remain in effect."""
+    root = project_root()
+    assert not (root / ".github/dependabot.yml").exists()
+    config = json.loads((root / "renovate.json").read_text(encoding="utf-8"))
+    for package, limit in (("typescript", "<7"), ("ubuntu", "<26")):
+        assert any(
+            package in rule.get("matchPackageNames", []) and rule.get("allowedVersions") == limit
+            for rule in config["packageRules"]
+        )
 
 
 def test_default_pixi_environment_installs_mutation_runner() -> None:
