@@ -1,0 +1,40 @@
+name: Fix R
+on:
+  push: {branches: [fix/main-diag]}
+permissions:
+  contents: write
+jobs:
+  fix:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
+        with: {fetch-depth: 0}
+      - name: Restore full contract tests
+        run: |
+          set +e
+          exec >> "$GITHUB_STEP_SUMMARY" 2>&1
+          echo '```'
+          git config user.name github-actions[bot]; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git fetch origin main; git merge origin/main --no-edit; echo merge:$?
+          git show origin/main:tests/unit/test_dependency_automation_contract.py > /tmp/orig_test.py; grep -c '^def test_' /tmp/orig_test.py; grep -n '^def test_' /tmp/orig_test.py
+          python3 - <<'PY'
+          import pathlib,re
+          s=pathlib.Path('/tmp/orig_test.py').read_text()
+          new='''def test_renovate_is_dependency_automation() -> None:
+              assert not (ROOT / ".github/dependabot.yml").exists()
+              config = json.loads((ROOT / "renovate.json").read_text())
+              rules = config.get("packageRules", [])
+              assert any("typescript" in r.get("matchPackageNames", []) and r.get("allowedVersions") == "<7" for r in rules)
+              assert any("ubuntu" in r.get("matchPackageNames", []) and r.get("allowedVersions") == "<26" for r in rules)
+          '''
+          s2,n=re.subn(r'def test_dependabot[^\n]*\n(?:[ \t]+[^\n]*\n|\n)+?(?=\ndef test_|\Z)',new+'\n',s)
+          print('replaced',n)
+          if 'import json' not in s2: s2='import json\n'+s2
+          pathlib.Path('tests/unit/test_dependency_automation_contract.py').write_text(s2)
+          PY
+          grep -c '^def test_' tests/unit/test_dependency_automation_contract.py; python3 -m py_compile tests/unit/test_dependency_automation_contract.py; echo compile:$?
+          git diff --stat origin/main -- tests/unit/test_dependency_automation_contract.py renovate.json
+          git add tests/unit/test_dependency_automation_contract.py; git commit -m 'test(ci): restore full dependency automation contract'; git push origin HEAD:fix/main-diag; echo push:$?
+          echo '```'
+          true
