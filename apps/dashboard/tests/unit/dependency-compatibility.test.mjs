@@ -27,13 +27,13 @@ test("compatible pins and the YAML alias remain synchronized in the lockfile", (
     assert.equal(lock.packages[`node_modules/${name}`].version, version);
   }
   const wrapper = loadCommonJs("../../vendor/js-yaml-compat/package.json");
-  assert.equal(manifest.dependencies["js-yaml-orig"], "npm:js-yaml@5.6.1");
+  assert.equal(manifest.dependencies["js-yaml-orig"], "npm:js-yaml@5.6.2");
   assert.equal(
     wrapper.dependencies["js-yaml-orig"],
     manifest.dependencies["js-yaml-orig"],
   );
-  assert.equal(lock.packages["node_modules/js-yaml-orig"].version, "5.6.1");
-  assert.equal(wrapper.version, "5.6.1-compat.0");
+  assert.equal(lock.packages["node_modules/js-yaml-orig"].version, "5.6.2");
+  assert.equal(wrapper.version, "5.6.2-compat.0");
   // Astro 7.4 uses `yaml`; fail if a future dependency reintroduces js-yaml
   // without an explicit compatibility review.
   assert.equal(lock.packages["node_modules/js-yaml"], undefined);

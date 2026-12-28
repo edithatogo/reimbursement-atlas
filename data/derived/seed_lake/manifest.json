@@ -305,7 +305,7 @@
       "name": "sbom_summary",
       "parquet_path": "sbom_summary/sbom_summary.parquet",
       "rows": 2,
-      "sha256": "9b751d6d3365ca8da2f0faf5fc6f3cbb06683e049a1c89d30dfd09a9e7a69976"
+      "sha256": "619bce394f689532cb89ed1dfb829fc2b4db1874b4fa1661bfd41dfc249f6928"
     },
     {
       "csv_path": "local_quality_gates/local_quality_gates.csv",
