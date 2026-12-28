@@ -3,6 +3,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+import yaml
 
 from reimburse_atlas.automation import (
     automation_control_records,
@@ -115,3 +116,38 @@ def test_python_quality_control_recognises_coverage_task(
         row for row in automation_control_records(tmp_path) if row.id == "ci_python_quality"
     )
     assert control.status == expected
+
+
+def test_local_maintenance_requires_owner_dispatch_and_explicit_publication() -> None:
+    root = Path(__file__).resolve().parents[2]
+    path = ".github/workflows/local-agent-maintenance.yml"
+    workflow = yaml.safe_load((root / path).read_text(encoding="utf-8"))
+    events = workflow.get("on", workflow.get(True))  # YAML 1.1 parses "on" as True.
+    assert set(events) == {"workflow_dispatch"}
+    inputs = events["workflow_dispatch"]["inputs"]
+    assert inputs["dry_run"]["default"] is True
+    assert inputs["allow_write_branch"]["default"] is False
+
+    assert workflow["permissions"] == {}
+    assert set(workflow["jobs"]) == {"maintain"}
+    job = workflow["jobs"]["maintain"]
+    assert job["if"].split(" && ") == [
+        "github.event.repository.private == false",
+        "github.repository_owner_id == '15080672'",
+        "github.actor_id == github.repository_owner_id",
+        "github.triggering_actor == github.repository_owner",
+        "github.ref == format('refs/heads/{0}', github.event.repository.default_branch)",
+    ]
+    assert "secrets" not in job
+    assert job["permissions"] == {"contents": "write", "issues": "read", "pull-requests": "read"}
+    options = job["with"]
+    assert options["dry_run"] == "${{ inputs.dry_run != false }}"
+    assert options["allow_write_branch"] == "${{ inputs.allow_write_branch == true }}"
+    assert options["runner_os"] == "ubuntu-latest"
+    (call,) = [record for record in scan_workflow_uses(root) if record.workflow == path]
+    assert (
+        call.action
+        == "edithatogo/repository-standards/.github/workflows/local-agent-maintenance.yml"
+    )
+    assert call.pin_class == "sha"
+    assert call.ref == options["standards_ref"]
