@@ -68,3 +68,27 @@ def test_malformed_artifact_fails(record: RunEvidence) -> None:
     malformed = cast("RunEvidence", {**record, "artifact_ids": ["not-an-id"]})
     with pytest.raises(InvalidArtifactError):
         summarize([malformed])
+
+
+@pytest.mark.parametrize("value", [True, False, 42.0, 0, -1])
+def test_artifact_requires_positive_integer(record: RunEvidence, value: object) -> None:
+    """Reject values that are not genuine positive integer IDs."""
+    malformed = cast("RunEvidence", {**record, "artifact_ids": [value]})
+    with pytest.raises(InvalidArtifactError):
+        summarize([malformed])
+
+
+@pytest.mark.parametrize("value", [True, False, 42.0, 0, -1])
+def test_candidate_requires_positive_integer(record: RunEvidence, value: object) -> None:
+    """Do not let Boolean or floating-point candidate IDs compare equal."""
+    malformed = cast("RunEvidence", {**record, "candidate_artifact_id": value})
+    with pytest.raises(InvalidArtifactError):
+        summarize([malformed])
+
+
+def test_optional_candidate_absent(record: RunEvidence) -> None:
+    """A null candidate remains absent rather than becoming an artifact ID."""
+    changed: RunEvidence = {**record, "candidate_artifact_id": None}
+    receipt = summarize([changed])
+    assert receipt["runs"][0]["candidate_artifact_id"] is None
+    assert receipt["runs"][0]["observed_phase"] == "report"
