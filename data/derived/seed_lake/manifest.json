@@ -305,7 +305,7 @@
       "name": "sbom_summary",
       "parquet_path": "sbom_summary/sbom_summary.parquet",
       "rows": 2,
-      "sha256": "619bce394f689532cb89ed1dfb829fc2b4db1874b4fa1661bfd41dfc249f6928"
+      "sha256": "97d8778096cc70e61a6cb9ff6a6fcfe67cac207415297c75fa6ff325e092ceb1"
     },
     {
       "csv_path": "local_quality_gates/local_quality_gates.csv",
@@ -353,7 +353,7 @@
       "name": "release_readiness_gates",
       "parquet_path": "release_readiness_gates/release_readiness_gates.parquet",
       "rows": 45,
-      "sha256": "2ca46991650732a2c7724663efa7adc873893505b515fa1a20b668b67b93a92f"
+      "sha256": "4f2869f9672f058e017ec6e20fbff948f250a9fb722fcbf68e201df172dd1c2d"
     },
     {
       "csv_path": "source_download_plans/source_download_plans.csv",
