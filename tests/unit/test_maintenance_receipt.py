@@ -1,9 +1,12 @@
 """Isolated ordinary synthetic tests for maintenance receipts."""
 
+from typing import cast
+
 import pytest
 
 from scripts.maintenance_receipt import (
     DuplicateRunError,
+    InvalidArtifactError,
     MissingCandidateError,
     RunEvidence,
     summarize,
@@ -58,3 +61,10 @@ def test_absent_is_unverified(record: RunEvidence) -> None:
     changed: RunEvidence = {**record, "artifact_ids": [], "candidate_artifact_id": None}
     receipt = summarize([changed])
     assert receipt["runs"][0]["observed_phase"] == "unverified"
+
+
+def test_malformed_artifact_fails(record: RunEvidence) -> None:
+    """Reject malformed JSON values rather than trusting type annotations."""
+    malformed = cast("RunEvidence", {**record, "artifact_ids": ["not-an-id"]})
+    with pytest.raises(InvalidArtifactError):
+        summarize([malformed])
