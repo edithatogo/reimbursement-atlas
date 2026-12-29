@@ -1,2 +1,2 @@
 {"bom_format": "CycloneDX", "component_count": 137, "ecosystem": "python", "name": "reimbursement-atlas-python", "sha256": "5150eed0a312b5ead0214200b80412a7df93b51c8f5d64696463dcb73d1b207b", "spec_version": "1.6"}
-{"bom_format": "CycloneDX", "component_count": 532, "ecosystem": "npm", "name": "reimbursement-atlas-dashboard", "sha256": "8eea61a54d48b876b6936b8f60b047560819502dd274e657ecdb7f49fc9b1ab6", "spec_version": "1.6"}
+{"bom_format": "CycloneDX", "component_count": 524, "ecosystem": "npm", "name": "reimbursement-atlas-dashboard", "sha256": "073aea42b8b8db8f038bd50c7b00c6cc24af7d641aca89fd10eefeb2df138915", "spec_version": "1.6"}
