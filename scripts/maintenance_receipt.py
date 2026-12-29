@@ -75,6 +75,28 @@ class MissingCandidateError(ValueError):
     """The candidate is not present in the run's artifacts."""
 
 
+def _validate_artifact_ids(value: object) -> list[int]:
+    """Validate untrusted local JSON values without assuming their annotations.
+
+    Args:
+        value: Artifact identities from a local receipt.
+
+    Returns:
+        Validated artifact identities.
+
+    Raises:
+        InvalidArtifactError: An artifact identity is malformed.
+    """
+    if not isinstance(value, list):
+        raise InvalidArtifactError
+    result: list[int] = []
+    for item in cast("list[object]", value):
+        if not isinstance(item, int) or item <= 0:
+            raise InvalidArtifactError
+        result.append(item)
+    return result
+
+
 def summarize(records: list[RunEvidence]) -> Receipt:
     """Count evidence, not assumptions; success is not a merged PR.
 
@@ -86,7 +108,6 @@ def summarize(records: list[RunEvidence]) -> Receipt:
 
     Raises:
         DuplicateRunError: A run identity occurs more than once.
-        InvalidArtifactError: An artifact identity is malformed.
         MissingCandidateError: A candidate has no matching artifact.
     """
     result: list[ReceiptRow] = []
@@ -96,11 +117,7 @@ def summarize(records: list[RunEvidence]) -> Receipt:
         if key in ids:
             raise DuplicateRunError
         ids.add(key)
-        artifacts = record.get("artifact_ids", [])
-        if not isinstance(artifacts, list) or not all(
-            isinstance(x, int) and x > 0 for x in artifacts
-        ):
-            raise InvalidArtifactError
+        artifacts = _validate_artifact_ids(record.get("artifact_ids", []))
         candidate = record.get("candidate_artifact_id")
         if candidate is not None and candidate not in artifacts:
             raise MissingCandidateError
