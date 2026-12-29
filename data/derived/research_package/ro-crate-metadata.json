@@ -1818,7 +1818,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "sbom_summary",
-      "sha256": "619bce394f689532cb89ed1dfb829fc2b4db1874b4fa1661bfd41dfc249f6928"
+      "sha256": "97d8778096cc70e61a6cb9ff6a6fcfe67cac207415297c75fa6ff325e092ceb1"
     },
     {
       "@id": "data/derived/sbom/sbom_summary.csv",
@@ -1827,7 +1827,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "sbom_summary",
-      "sha256": "d945ce6101f6b30548dd1e349e01c69dcba31f805a43de79430efde137c0dad9"
+      "sha256": "4213d95c487b96a26384847ed9d6c65ed9fa4fb367db70957dade2573b41d3f3"
     },
     {
       "@id": "data/derived/sbom/cyclonedx-python.json",
@@ -1841,11 +1841,11 @@
     {
       "@id": "data/derived/sbom/cyclonedx-dashboard.json",
       "@type": "File",
-      "contentSize": 281184,
+      "contentSize": 276650,
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "json",
       "name": "cyclonedx-dashboard",
-      "sha256": "a901d0c72175e45db4ed0d6eb7d7643dccd0fe09524d3b107711dc20fb750ab1"
+      "sha256": "09432f827861efb11c37dc0ce6054c365c33fee69785c0f775ed3dfcb1ba57c4"
     },
     {
       "@id": "data/derived/local_quality_gates/local_quality_gates.jsonl",
@@ -2079,7 +2079,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "release_gates",
-      "sha256": "2ca46991650732a2c7724663efa7adc873893505b515fa1a20b668b67b93a92f"
+      "sha256": "4f2869f9672f058e017ec6e20fbff948f250a9fb722fcbf68e201df172dd1c2d"
     },
     {
       "@id": "data/derived/release_readiness/release_gates.csv",
@@ -2088,7 +2088,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "release_gates",
-      "sha256": "8cc6e15824fa0eb95f9bea5ad6e102740020be2ee1cb5ce88fc3bd3a22bfce34"
+      "sha256": "7f741b46afd3a710d64e1b63ecd593834e114f34a79bc7f464a856330f129c89"
     },
     {
       "@id": "data/derived/v13_validation_run.json",
