@@ -91,7 +91,7 @@ def _validate_artifact_ids(value: object) -> list[int]:
         raise InvalidArtifactError
     result: list[int] = []
     for item in cast("list[object]", value):
-        if not isinstance(item, int) or item <= 0:
+        if isinstance(item, bool) or not isinstance(item, int) or item <= 0:
             raise InvalidArtifactError
         result.append(item)
     return result
@@ -118,7 +118,10 @@ def summarize(records: list[RunEvidence]) -> Receipt:
             raise DuplicateRunError
         ids.add(key)
         artifacts = _validate_artifact_ids(record.get("artifact_ids", []))
-        candidate = record.get("candidate_artifact_id")
+        candidate_value = record.get("candidate_artifact_id")
+        candidate = (
+            None if candidate_value is None else _validate_artifact_ids([candidate_value])[0]
+        )
         if candidate is not None and candidate not in artifacts:
             raise MissingCandidateError
         phase = (
