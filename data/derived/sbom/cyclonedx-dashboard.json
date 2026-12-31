@@ -702,7 +702,7 @@
       "version": "0.1.6"
     },
     {
-      "bom-ref": "pkg:npm/@astrojs/runtime@0.1.6",
+      "bom-ref": "pkg:npm/@astrojs/runtime@0.1.7",
       "licenses": [
         {
           "license": {
@@ -714,12 +714,12 @@
       "properties": [
         {
           "name": "npm:integrity",
-          "value": "sha512-2dSMqpnu3/M7bNoPtl+JsZFmPduGdjD15FGOJ7q3P/biFbTWQdhyri1UjZtsyYr/uICptB4Cwzgrwbgd6SRkDg=="
+          "value": "sha512-soDcf4W4YUNhbH1v5KnDvIacVBVWOI1hfnsKxUhdVlD6Nq+JepvVJg4AYp4Yfj9Re49UtWQcIl3lTEPzWfJa2Q=="
         }
       ],
-      "purl": "pkg:npm/@astrojs/runtime@0.1.6",
+      "purl": "pkg:npm/@astrojs/runtime@0.1.7",
       "type": "library",
-      "version": "0.1.6"
+      "version": "0.1.7"
     },
     {
       "bom-ref": "pkg:npm/@astrojs/telemetry@3.4.2",
@@ -4262,7 +4262,7 @@
       "version": "3.1.0"
     },
     {
-      "bom-ref": "pkg:npm/astro@7.5.4",
+      "bom-ref": "pkg:npm/astro@7.5.5",
       "licenses": [
         {
           "license": {
@@ -4274,12 +4274,12 @@
       "properties": [
         {
           "name": "npm:integrity",
-          "value": "sha512-q+je61ewsDfRQDfDWuK2SUetcvRPvmu93o8w89wuk7NePVxePsj9bthwViUsTmeLIdJ3rtBiPu8sAPdx/fGdaw=="
+          "value": "sha512-vPxGQhnruSR17WgLkh49xVuyiJsj6FIhF/QYocqws2H4yK1I5td9LVAUOeVPORxXkw7s4qtsnzr9n7IXk6vgsw=="
         }
       ],
-      "purl": "pkg:npm/astro@7.5.4",
+      "purl": "pkg:npm/astro@7.5.5",
       "type": "library",
-      "version": "7.5.4"
+      "version": "7.5.5"
     },
     {
       "bom-ref": "pkg:npm/astro/node_modules/@oxc-project/types@0.163.0",

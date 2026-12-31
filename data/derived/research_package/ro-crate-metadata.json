@@ -1818,7 +1818,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "jsonl",
       "name": "sbom_summary",
-      "sha256": "97d8778096cc70e61a6cb9ff6a6fcfe67cac207415297c75fa6ff325e092ceb1"
+      "sha256": "f1e5434f4f3589c52de75ae192319236881a0020f53c5c1141d07259edee36e3"
     },
     {
       "@id": "data/derived/sbom/sbom_summary.csv",
@@ -1827,7 +1827,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "csv",
       "name": "sbom_summary",
-      "sha256": "4213d95c487b96a26384847ed9d6c65ed9fa4fb367db70957dade2573b41d3f3"
+      "sha256": "f223867e07f60fcc3283a7d696f910b99ac1538e6a58a120d6ca9d2be0a718e2"
     },
     {
       "@id": "data/derived/sbom/cyclonedx-python.json",
@@ -1845,7 +1845,7 @@
       "description": "Project-authored operational metadata; covered by the repository Apache-2.0 licence.",
       "encodingFormat": "json",
       "name": "cyclonedx-dashboard",
-      "sha256": "09432f827861efb11c37dc0ce6054c365c33fee69785c0f775ed3dfcb1ba57c4"
+      "sha256": "180dfe3ca92f7647c7006bab53fb5519819d5e705598dad577cc8165137327e4"
     },
     {
       "@id": "data/derived/local_quality_gates/local_quality_gates.jsonl",
