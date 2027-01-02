@@ -17,7 +17,7 @@ const lock = JSON.parse(
 
 test("compatible pins and the YAML alias remain synchronized in the lockfile", () => {
   for (const [name, version] of Object.entries({
-    astro: "7.5.5",
+    astro: "7.5.8",
     "@cosmograph/react": "2.6.1",
     papaparse: "5.7.2",
     typescript: "6.0.3",
