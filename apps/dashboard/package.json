@@ -13,10 +13,10 @@
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
-    "@astrojs/react": "7.1.11",
+    "@astrojs/react": "7.1.13",
     "@cosmograph/react": "2.6.1",
-    "astro": "7.5.5",
-    "js-yaml-orig": "npm:js-yaml@5.6.2",
+    "astro": "7.5.8",
+    "js-yaml-orig": "npm:js-yaml@5.7.0",
     "papaparse": "5.7.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -29,7 +29,7 @@
   },
   "overrides": {
     "fast-uri": "4.2.4",
-    "dompurify": "3.5.2",
+    "dompurify": "3.5.3",
     "sharp": "0.35.6",
     "@astrojs/internal-helpers": {
       "js-yaml": "file:vendor/js-yaml-compat"
@@ -39,8 +39,8 @@
     },
     "js-yaml": "file:vendor/js-yaml-compat",
     "nanoid": "6.0.2",
-    "browserslist": "4.30.0",
-    "baseline-browser-mapping": "2.11.46",
+    "browserslist": "4.30.1",
+    "baseline-browser-mapping": "2.11.47",
     "svgo": "4.1.0",
     "css-what": "8.1.0",
     "css-select": "7.0.0"
